@@ -87,7 +87,7 @@ function showPreview(plan: 'month' | 'year', returnUrl?: string) {
 
 function openSandboxCheckout(root: HTMLElement, transaction: string, token: string, returnUrl: string) {
   const status = elem('checkout-status');
-  const frame = elem('paddle-frame');
+  const frame = elem('dilum-paddle-checkout-target');
   const script = document.createElement('script');
   script.src = 'https://cdn.paddle.com/paddle/v2/paddle.js';
   script.async = true;
@@ -122,7 +122,8 @@ function openSandboxCheckout(root: HTMLElement, transaction: string, token: stri
             displayMode: 'inline',
             variant: 'one-page',
             theme: document.documentElement.dataset.scheme === 'dark' ? 'dark' : 'light',
-            frameTarget: 'paddle-frame',
+            // Paddle.js reserves the 'paddle-frame' class for its own iframe.
+            frameTarget: 'dilum-paddle-checkout-target',
             frameInitialHeight: '450',
             frameStyle: 'width: 100%; min-width: 312px; background-color: transparent; border: 0;',
             successUrl: returnUrl,
