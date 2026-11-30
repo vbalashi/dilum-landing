@@ -4,7 +4,10 @@ import monitor from 'lucide-static/icons/monitor.svg?raw';
 import moon from 'lucide-static/icons/moon.svg?raw';
 import sun from 'lucide-static/icons/sun.svg?raw';
 
-const defaultReturn = 'https://staging-2000.dilum.io/billing/return';
+const mode = import.meta.env.PUBLIC_PADDLE_CHECKOUT_MODE === 'live' ? 'live' : 'sandbox';
+const defaultReturn = mode === 'live'
+  ? 'https://2000.dilum.io/billing/return'
+  : 'https://staging-2000.dilum.io/billing/return';
 const canonical = new URL('/checkout/', Astro.site).href;
 
 function checkoutReturnUrl(value: string | undefined) {
@@ -22,16 +25,17 @@ function checkoutReturnUrl(value: string | undefined) {
   return null;
 }
 
-const token = import.meta.env.PUBLIC_PADDLE_SANDBOX_CLIENT_TOKEN;
-const returnUrl = checkoutReturnUrl(import.meta.env.PUBLIC_PADDLE_SANDBOX_RETURN_URL);
-const clientToken = returnUrl && /^test_[a-zA-Z0-9]+$/.test(token ?? '') ? token : undefined;
+const token = mode === 'live' ? import.meta.env.PUBLIC_PADDLE_LIVE_CLIENT_TOKEN : import.meta.env.PUBLIC_PADDLE_SANDBOX_CLIENT_TOKEN;
+const returnUrl = mode === 'live' ? defaultReturn : checkoutReturnUrl(import.meta.env.PUBLIC_PADDLE_SANDBOX_RETURN_URL);
+const tokenPattern = mode === 'live' ? /^live_[a-zA-Z0-9]+$/ : /^test_[a-zA-Z0-9]+$/;
+const clientToken = returnUrl && tokenPattern.test(token ?? '') ? token : undefined;
 ---
 <!doctype html>
 <html lang="en">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="description" content="Complete a 2000nl Premium Sandbox checkout." />
+    <meta name="description" content="Complete a 2000nl Premium checkout." />
     <meta name="robots" content="noindex,nofollow" />
     <meta name="referrer" content="strict-origin" />
     <meta name="color-scheme" content="light dark" />
@@ -41,7 +45,7 @@ const clientToken = returnUrl && /^test_[a-zA-Z0-9]+$/.test(token ?? '') ? token
     <link rel="icon" type="image/svg+xml" href="/icon.svg" />
   </head>
   <body>
-    <main id="dilum-checkout" data-paddle-token={clientToken} data-return-url={returnUrl ?? undefined}
+    <main id="dilum-checkout" data-paddle-token={clientToken} data-mode={mode} data-return-url={returnUrl ?? undefined}
       data-preview-return-url={import.meta.env.DEV ? 'http://127.0.0.1:3100/dev/checkout-preview' : undefined}>
       <header class="checkout-heading">
         <div class="checkout-bar">
@@ -55,7 +59,7 @@ const clientToken = returnUrl && /^test_[a-zA-Z0-9]+$/.test(token ?? '') ? token
         <div class="heading-copy">
           <a class="wordmark" href="/2000nl/" aria-label="About 2000nl">2000<span>nl</span></a>
           <h1>Payment details</h1>
-          <p>Sandbox checkout. No real charge.</p>
+          {mode === 'sandbox' && <p>Sandbox checkout. No real charge.</p>}
           <p>Pay for your 2000NL account and return to the app when you’re done.</p>
         </div>
       </header>
@@ -106,7 +110,7 @@ const clientToken = returnUrl && /^test_[a-zA-Z0-9]+$/.test(token ?? '') ? token
     </main>
     <script>
       import '../../scripts/navigation';
-      import '../../scripts/paddle-sandbox-checkout';
+      import '../../scripts/paddle-checkout';
     </script>
   </body>
 </html>

@@ -8,7 +8,7 @@ type CheckoutData = {
   recurring_totals?: Totals;
 };
 
-type SandboxPaddle = {
+type PaddleCheckout = {
   Environment: { set(environment: 'sandbox'): void };
   Initialize(settings: {
     token: string;
@@ -85,13 +85,13 @@ function showPreview(plan: 'month' | 'year', returnUrl?: string) {
   }, { once: true });
 }
 
-function openSandboxCheckout(root: HTMLElement, transaction: string, token: string, returnUrl: string) {
+function openCheckout(root: HTMLElement, transaction: string, token: string, returnUrl: string, mode: 'sandbox' | 'live') {
   const status = elem('checkout-status');
   const frame = elem('dilum-paddle-checkout-target');
   const script = document.createElement('script');
   script.src = 'https://cdn.paddle.com/paddle/v2/paddle.js';
   script.async = true;
-  status.textContent = 'Opening Paddle Sandbox…';
+  status.textContent = 'Opening Paddle checkout…';
   frame.hidden = false;
   const themeSwitch = root.querySelector<HTMLButtonElement>('[data-theme-cycle]');
   if (themeSwitch) themeSwitch.hidden = true;
@@ -108,13 +108,13 @@ function openSandboxCheckout(root: HTMLElement, transaction: string, token: stri
   script.onerror = fail;
   script.onload = () => {
     try {
-      const paddle = (window as Window & { Paddle?: SandboxPaddle }).Paddle;
+      const paddle = (window as Window & { Paddle?: PaddleCheckout }).Paddle;
       if (!paddle) {
         fail();
         return;
       }
 
-      paddle.Environment.set('sandbox');
+      if (mode === 'sandbox') paddle.Environment.set('sandbox');
       paddle.Initialize({
         token,
         checkout: {
@@ -165,14 +165,15 @@ function initialize() {
 
   const transactions = params.getAll('_ptxn');
   if (transactions.length === 0) return;
-  const { paddleToken, returnUrl } = root.dataset;
+  const { paddleToken, returnUrl, mode } = root.dataset;
+  const tokenPattern = mode === 'live' ? /^live_[a-zA-Z0-9]+$/ : /^test_[a-zA-Z0-9]+$/;
   if (transactions.length !== 1 || !/^txn_[a-z0-9]{26}$/.test(transactions[0]) ||
-    !paddleToken || !/^test_[a-zA-Z0-9]+$/.test(paddleToken) || !returnUrl) {
-    elem('checkout-status').textContent = 'This Sandbox checkout is unavailable. Return to 2000nl and try again.';
+    !paddleToken || !tokenPattern.test(paddleToken) || !returnUrl || (mode !== 'live' && mode !== 'sandbox')) {
+    elem('checkout-status').textContent = 'This checkout is unavailable. Return to 2000nl and try again.';
     return;
   }
 
-  openSandboxCheckout(root, transactions[0], paddleToken, returnUrl);
+  openCheckout(root, transactions[0], paddleToken, returnUrl, mode);
 }
 
 initialize();
