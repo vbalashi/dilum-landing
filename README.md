@@ -34,3 +34,24 @@ Private article sources live in dilum-editorial. Approved publication exports li
 Navigation work: [plan and validation](docs/navigation-plan.md); [prepared article block inventory](docs/editorial-blocks.md).
 
 Waitlist operations: [same-site form and existing storage](docs/waitlist-operations.md).
+
+## Sandbox checkout preview
+
+Start the site locally with `npm run dev -- --port 4328`. Visit
+`http://127.0.0.1:4328/checkout/?preview=year` for the design preview,
+or use `preview=month` to show the monthly plan. The preview makes no
+Paddle requests.
+
+To exercise Paddle Sandbox, configure `PUBLIC_PADDLE_SANDBOX_CLIENT_TOKEN`
+with the client-side token for the same Sandbox account as the app, then
+open its server-created transaction link at `/checkout/?_ptxn=txn_…`.
+Both checkout completion and the Back link return to the fixed URL set by
+`PUBLIC_PADDLE_SANDBOX_RETURN_URL` or, by default, the staging app's
+`/billing/return` route. For a local app set the full loopback return URL,
+for example `http://127.0.0.1:3100/billing/return`. Only a Sandbox client
+token and a transaction ID are used by this page.
+
+The interactive design preview pairs this Astro dev server with the 2000NL
+dev route at `http://127.0.0.1:3100/dev/checkout-preview`. It simulates the
+same-tab trip to the website and back. The preview uses fixture prices and
+never loads Paddle. The interactive return is enabled only in Astro dev.

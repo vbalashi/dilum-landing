@@ -1,0 +1,253 @@
+---
+import '@fontsource-variable/manrope';
+import monitor from 'lucide-static/icons/monitor.svg?raw';
+import moon from 'lucide-static/icons/moon.svg?raw';
+import sun from 'lucide-static/icons/sun.svg?raw';
+
+const defaultReturn = 'https://staging-2000.dilum.io/billing/return';
+const canonical = new URL('/checkout/', Astro.site).href;
+
+function checkoutReturnUrl(value: string | undefined) {
+  if (!value) return defaultReturn;
+
+  try {
+    const url = new URL(value);
+    const loopback = url.hostname === 'localhost' || url.hostname === '127.0.0.1';
+    if ((url.protocol === 'https:' || (url.protocol === 'http:' && loopback)) &&
+      !url.username && !url.password && !url.search && !url.hash) return url.href;
+  } catch {
+    return null;
+  }
+
+  return null;
+}
+
+const token = import.meta.env.PUBLIC_PADDLE_SANDBOX_CLIENT_TOKEN;
+const returnUrl = checkoutReturnUrl(import.meta.env.PUBLIC_PADDLE_SANDBOX_RETURN_URL);
+const clientToken = returnUrl && /^test_[a-zA-Z0-9]+$/.test(token ?? '') ? token : undefined;
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="Complete a 2000nl Premium Sandbox checkout." />
+    <meta name="robots" content="noindex,nofollow" />
+    <meta name="referrer" content="strict-origin" />
+    <meta name="color-scheme" content="light dark" />
+    <meta property="og:url" content={canonical} />
+    <title>Checkout · Dilum Labs</title>
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" type="image/svg+xml" href="/icon.svg" />
+  </head>
+  <body>
+    <main id="dilum-checkout" data-paddle-token={clientToken} data-return-url={returnUrl ?? undefined}
+      data-preview-return-url={import.meta.env.DEV ? 'http://127.0.0.1:3100/dev/checkout-preview' : undefined}>
+      <header class="checkout-heading">
+        <div class="checkout-bar">
+        <a class="back" id="checkout-back" href={returnUrl ?? defaultReturn}><span aria-hidden="true">←</span> Back to 2000NL</a>
+          <button class="theme-cycle" data-theme-cycle type="button" aria-label="Change color theme">
+            <span data-theme-icon="system" aria-hidden="true" set:html={monitor} />
+            <span data-theme-icon="light" aria-hidden="true" set:html={sun} />
+            <span data-theme-icon="dark" aria-hidden="true" set:html={moon} />
+          </button>
+        </div>
+        <div class="heading-copy">
+          <a class="wordmark" href="/2000nl/" aria-label="About 2000nl">2000<span>nl</span></a>
+          <h1>Payment details</h1>
+          <p>Sandbox checkout. No real charge.</p>
+          <p>Pay for your 2000NL account and return to the app when you’re done.</p>
+        </div>
+      </header>
+
+      <div class="checkout-layout">
+        <section class="summary" id="summary" aria-labelledby="summary-heading">
+          <h2 id="summary-heading">Order summary</h2>
+          <p class="item"><strong id="product-name">Dilum Premium</strong><span id="billing-period"></span></p>
+          <p id="renewal-copy" class="muted" hidden>Renews automatically until cancelled.</p>
+          <dl id="totals" hidden>
+            <div><dt>Subtotal</dt><dd id="subtotal"></dd></div>
+            <div id="discount-total" hidden><dt>Discount</dt><dd id="discount"></dd></div>
+            <div><dt>Sales tax</dt><dd id="tax"></dd></div>
+            <div id="credit-total" hidden><dt>Credit</dt><dd id="credit"></dd></div>
+            <div class="due"><dt>Total due today</dt><dd id="due"></dd></div>
+            <div id="renewal-total"><dt>Renewal total</dt><dd id="renewal"></dd></div>
+          </dl>
+        </section>
+
+        <section class="payment" aria-label="Payment form">
+          <p id="checkout-status" role="status">Start checkout from Billing &amp; subscriptions in 2000nl.</p>
+          <div class="paddle-frame" id="paddle-frame" hidden></div>
+          <div id="checkout-preview" hidden>
+            <p class="preview-notice">Design preview. Payments are disabled.</p>
+            <div class="preview-fields" aria-hidden="true">
+              <div class="mock-field"><span>Email address</span><span>you@example.com</span></div>
+              <div class="mock-field"><span>Country</span><span>Netherlands</span></div>
+              <div class="mock-field"><span>Card number</span><span>•••• •••• •••• ••••</span></div>
+              <div class="mock-row">
+                <div class="mock-field"><span>Expiry date</span><span>MM / YY</span></div>
+                <div class="mock-field"><span>Security code</span><span>CVC</span></div>
+              </div>
+            </div>
+            <button id="preview-submit" class="mock-submit" type="button" disabled>Subscribe</button>
+          </div>
+        </section>
+      </div>
+
+      <footer id="contact">
+        <nav aria-label="Checkout information">
+          <a href="https://2000.dilum.io/pricing">Premium pricing</a>
+          <a href="https://2000.dilum.io/legal/2026-11-29/terms.html">Terms</a>
+          <a href="https://2000.dilum.io/legal/2026-11-29/privacy.html">Privacy notice</a>
+          <a href="https://www.paddle.com/legal/refund-policy">Refund policy</a>
+          <a href="/contact/">Contact</a>
+        </nav>
+      </footer>
+    </main>
+    <script>
+      import '../../scripts/navigation';
+      import '../../scripts/paddle-sandbox-checkout';
+    </script>
+  </body>
+</html>
+
+<style>
+  :global(html) {
+    color-scheme: light dark;
+    background: light-dark(#f7f5fc, #1b1823);
+  }
+  :global(html[data-scheme="light"]) { color-scheme: light; }
+  :global(html[data-scheme="dark"]) { color-scheme: dark; }
+
+  :global(body) {
+    margin: 0;
+  }
+
+  main {
+    --page: light-dark(#f7f5fc, #1b1823);
+    --surface: light-dark(#fff, #25212f);
+    --text: light-dark(#29233d, #f1eaf9);
+    --muted: light-dark(#625774, #c7b9d8);
+    --accent: light-dark(#6951a7, #c6aceb);
+    --on-accent: light-dark(#fff, #251637);
+    --line: light-dark(#ddd5eb, #4d405e);
+    background: var(--page);
+    color: var(--text);
+    font: 500 14px/1.55 'Manrope Variable', system-ui, sans-serif;
+    box-sizing: border-box;
+    width: min(100%, 960px);
+    min-height: 100dvh;
+    margin-inline: auto;
+    padding: clamp(18px, 5vw, 48px);
+  }
+
+  [hidden] { display: none !important; }
+  a { color: var(--accent); text-underline-offset: 3px; }
+  a:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; border-radius: 2px; }
+
+  .back {
+    display: inline-flex;
+    gap: 8px;
+    align-items: center;
+    min-height: 44px;
+    font-weight: 700;
+    text-decoration: none;
+  }
+  .back:hover { text-decoration: underline; }
+  .checkout-bar { display: flex; align-items: center; justify-content: space-between; }
+  .theme-cycle {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    min-height: 44px;
+    background: transparent;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    color: var(--accent);
+    cursor: pointer;
+  }
+  .theme-cycle:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+  .theme-cycle span { display: none; }
+  :global(html[data-theme="system"]) .theme-cycle [data-theme-icon="system"],
+  :global(html[data-theme="light"]) .theme-cycle [data-theme-icon="light"],
+  :global(html[data-theme="dark"]) .theme-cycle [data-theme-icon="dark"] { display: grid; }
+  .theme-cycle :global(svg) { width: 18px; height: 18px; }
+
+  .heading-copy { margin: 20px 0 26px; }
+  .wordmark {
+    color: var(--text);
+    display: inline-block;
+    font-size: 22px;
+    font-weight: 800;
+    letter-spacing: -.055em;
+    text-decoration: none;
+  }
+  .wordmark span { color: var(--accent); }
+  h1 { margin: 10px 0 4px; font-size: clamp(27px, 4.5vw, 39px); line-height: 1.12; letter-spacing: -.035em; }
+  .heading-copy p, .muted { color: var(--muted); margin: 0; }
+
+  .checkout-layout {
+    display: grid;
+    grid-template-columns: minmax(240px, .75fr) minmax(0, 1.25fr);
+    align-items: start;
+    gap: 18px;
+  }
+  .summary, .payment {
+    min-width: 0;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: clamp(14px, 3vw, 22px);
+  }
+  h2 { margin: 0 0 14px; color: var(--muted); font-weight: 750; font-size: 14px; }
+  .item { margin: 0; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 14px; }
+  .item strong { font-size: 16px; }
+  #billing-period { color: var(--accent); font-weight: 700; }
+  #renewal-copy { margin-top: 6px; }
+
+  dl { margin: 18px 0 0; }
+  dl div { display: flex; justify-content: space-between; gap: 8px; padding: 5px 0; }
+  dd { margin: 0; font-variant-numeric: tabular-nums; text-align: end; }
+  .due { border-top: 1px solid var(--line); margin-top: 8px; font-weight: 800; }
+  #renewal-total { color: var(--muted); }
+
+  #checkout-status { color: var(--muted); margin: 0; }
+  .preview-notice { color: var(--muted); margin: 0 0 17px; font-weight: 700; }
+  .preview-fields { display: grid; gap: 12px; }
+  .mock-field { min-width: 0; display: grid; gap: 4px; }
+  .mock-field span:last-child {
+    min-height: 44px;
+    display: grid;
+    align-items: center;
+    box-sizing: border-box;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 6px 10px;
+    background: var(--page);
+    color: var(--muted);
+  }
+  .mock-row { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px; }
+  .mock-submit {
+    margin-top: 20px;
+    width: 100%;
+    min-height: 44px;
+    border: 0;
+    border-radius: 9px;
+    background: var(--accent);
+    color: var(--on-accent);
+    font: inherit;
+    font-weight: 800;
+    opacity: .78;
+  }
+
+  footer { margin-top: 20px; }
+  footer nav { display: flex; flex-wrap: wrap; gap: 8px 20px; font-size: 13px; }
+  @media (max-width: 670px) {
+    .checkout-layout { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+    .heading-copy { margin-block: 8px 18px; }
+  }
+  @media (max-width: 390px) {
+    main { padding-inline: 10px; }
+    .payment { padding-inline: 8px; }
+  }
+</style>
