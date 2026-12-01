@@ -4,7 +4,7 @@ export const productPages = {
   headline:'Spend your time learning words.',
   intro:'A prepared dictionary, flexible vocabulary exercises, and spaced repetition — without making every flashcard yourself.',
   sections:[
-   ['Start with useful vocabulary','Explore the full Dutch learner’s dictionary or start with 100 words each in English, German and French.'],
+   ['Start with useful vocabulary','Start with 100 words and add your own as you build a personal dictionary across languages.'],
    ['Choose your practice','Work with words, translations, and expressions through different exercises based on the same dictionary material.'],
    ['Return to what needs practice','Spaced repetition helps organise review, while your learning progress stays with your account.'],
   ],
