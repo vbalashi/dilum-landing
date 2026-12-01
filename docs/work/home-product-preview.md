@@ -5,3 +5,5 @@ Work reference: owner request, 2026-12-01. Branch: codex/home-product-preview; b
 Claim: homepage 2000nl feature in src/pages/index.astro, its rules in src/styles/editorial.css, and this work record. Existing product screenshots are read-only. Main has an unrelated modified AGENTS.md and is 26 commits behind origin/main; preserve it. Open PR check returned none. Existing worktrees and branches were inspected; no active overlapping claim identified. Work is isolated in .worktrees/home-product-preview.
 
 Goal: make the destination tangible with existing product imagery and make the product link easier to recognize while preserving the studio's restrained visual language.
+
+2026-12-01 checkpoint: Owner requested a smaller mobile screenshot within the feature. Retain the same scope and worktree; replace the full-width image with the existing theme-aware mobile library images.
