@@ -66,6 +66,7 @@ a:hover { color: var(--accent); }
 :root:not([data-theme]) .theme-cycle [data-theme-icon='system'] { display:block; }
 .wrap { max-width:var(--width); margin:auto; padding:65px var(--gutter) 85px; }
 .eyebrow { margin:0 0 19px; font:600 12px/1.6 var(--sans); text-transform:uppercase; letter-spacing:.14em; color:var(--accent); }
+.eyebrow .inline-wordmark { text-transform:none; letter-spacing:normal; }
 .eyebrow a { text-decoration:none; }
 .display { margin:0 0 24px; font:400 clamp(40px,5.4vw,66px)/1.17 var(--serif); letter-spacing:-.045em; text-wrap:balance; }
 .intro { max-width:640px; color:var(--muted); font:400 18px/1.75 var(--sans); }

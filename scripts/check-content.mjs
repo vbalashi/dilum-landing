@@ -5,11 +5,19 @@ const preview=process.env.SITE_PREVIEW==='true';
 const privatePreview=process.env.INCLUDE_DRAFTS==='true' && !!process.env.EDITORIAL_CONTENT_DIR && !process.env.CI;
 const files=[];function walk(dir){for(const f of readdirSync(dir,{withFileTypes:true})){const p=join(dir,f.name);f.isDirectory()?walk(p):files.push(p);}}walk('dist');
 const html=files.filter(f=>f.endsWith('.html'));
+function checkProductSpelling(text,file){
+ // Strip wordmark markup before checking spelling, while retaining actual spaces.
+ const copy=text.replace(/<\/?(?:span|bdi|strong|em)(?:\s[^<>]*)?>/g,'');
+ for(const match of copy.matchAll(/(?<!\d)2000(?:\s|\u200b|&nbsp;|&#0*160;|&#[xX]0*[aA]0;)*[nN][lL](?![A-Za-z])/g)){
+  assert.equal(match[0],'2000nl',`${file}: use the spelling 2000nl`);
+ }
+}
 const titles=new Set();
 const indexable=new Set();
 const sitemap=readFileSync('dist/sitemap.xml','utf8');
 const listed=new Set([...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m=>m[1]));
 for(const file of html){const text=readFileSync(file,'utf8');assert.match(text,/<html[^>]+lang=/,file);assert.match(text,/<title>/,file);
+ if(!privatePreview || !text.includes('class="draft-label"')) checkProductSpelling(text,file);
  const title=text.match(/<title>([^<]+)<\/title>/)?.[1];
  assert.ok(title && !titles.has(title),`${file}: meaningful unique title`); titles.add(title);
  const canonical=text.match(/<link rel="canonical" href="([^"]+)"/g)||[];
@@ -30,12 +38,13 @@ for(const file of html){const text=readFileSync(file,'utf8');assert.match(text,/
  for(const m of text.matchAll(/<script type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g)) JSON.parse(m[1]);
 }
 const draft='dist/blog/summer-of-flashcards/index.html';assert.equal(existsSync(draft),privatePreview,'draft is local-private only');
+checkProductSpelling(readFileSync('dist/rss.xml','utf8'),'dist/rss.xml');
 for(const f of ['dist/rss.xml','dist/sitemap.xml'])assert.ok(!readFileSync(f,'utf8').includes('summer-of-flashcards'),'draft must not be syndicated/indexed');
 assert.ok(!files.some(f=>f.endsWith('.md')||f.endsWith('.yml')||f.includes('source.txt')),'source/private documents must not be deployed');
 assert.equal(readFileSync('dist/robots.txt','utf8').includes('Disallow: /'),preview);
 if(!privatePreview){for(const file of html)assert.ok(!readFileSync(file,'utf8').includes('Я потратил лето на карточки'),`${file}: no private draft text`);}
 assert.ok(existsSync('dist/_redirects'),'legacy URLs have redirect map');
-console.log(`PASS: ${html.length} pages, internal links, structured JSON, draft isolation, public asset boundary (${preview?'preview':'production'})`);
+console.log(`PASS: ${html.length} pages, internal links, structured JSON, 2000nl spelling, draft isolation, public asset boundary (${preview?'preview':'production'})`);
 
 assert.deepEqual([...listed].sort(),[...indexable].sort(),'sitemap contains all and only indexable pages');
 console.log('PASS: unique titles, descriptions, canonical/social URLs and sitemap indexing boundary');

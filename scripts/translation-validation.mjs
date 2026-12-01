@@ -13,7 +13,8 @@ export function validateTranslation(sourceText,targetText,review,label){
   assert.ok(typeof target[key]==='string'&&target[key].trim(),`${label}/${key}: blank or invalid translation`);
   const placeholders=text=>[...text.matchAll(/\{([a-zA-Z][a-zA-Z0-9_]*)\}/g)].map(m=>m[1]).sort();
   assert.deepEqual(placeholders(target[key]),placeholders(value),`${label}/${key}: placeholders differ`);
-  for(const name of ['2000nl','2000 NL','AudioFilms','Pontix','Dilum Nederlands','YouTube','Chrome','Cloudflare']){
+  if(value.includes('2000nl')) assert.ok(target[key].includes('2000nl'),`${label}/${key}: preserve product name 2000nl`);
+  for(const name of ['AudioFilms','Pontix','Dilum Nederlands','YouTube','Chrome','Cloudflare']){
    if(value.includes(name))assert.ok(target[key].toLowerCase().includes(name.toLowerCase()),`${label}/${key}: preserve product/service name ${name}`);
   }
   if(value.length>60)assert.notEqual(target[key].trim(),value.trim(),`${label}/${key}: untranslated English text`);
