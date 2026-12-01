@@ -7,3 +7,5 @@ Claim: homepage 2000nl feature in src/pages/index.astro, its rules in src/styles
 Goal: make the destination tangible with existing product imagery and make the product link easier to recognize while preserving the studio's restrained visual language.
 
 2026-12-01 checkpoint: Owner requested a smaller mobile screenshot within the feature. Retain the same scope and worktree; replace the full-width image with the existing theme-aware mobile library images.
+
+2026-12-01 checkpoint: Owner requested a balanced composition; place the mobile screenshot alongside the headline, with responsive sizing, and keep description adjacent on desktop and below on mobile.
