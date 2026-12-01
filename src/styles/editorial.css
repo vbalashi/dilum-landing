@@ -231,7 +231,7 @@ body:has(.preview-banner) .header-space { height:154px; }
 .home-product-button { display:inline-flex; align-items:center; gap:18px; padding:11px 17px; border:1px solid var(--line); border-radius:6px; color:var(--ink); font:600 15px/1.5 var(--sans); text-decoration:none; transition:background .15s, border-color .15s; }
 .home-product-button:hover { background:var(--panel); border-color:var(--vocabulary-accent); color:var(--ink); }
 .home-product-button span { color:var(--vocabulary-accent); }
-.feature-heading { display:grid; grid-template-columns:minmax(0,1fr) clamp(130px, 14vw, 160px); column-gap:24px; align-content:start; align-items:start; }
+.feature-heading { display:grid; grid-template-columns:minmax(0,1fr) clamp(145px, 15vw, 180px); column-gap:24px; align-content:start; align-items:start; }
 .feature-heading .eyebrow { grid-column:1 / -1; }
 .home-product-preview { display:block; width:100%; margin-top:0; overflow:hidden; border:1px solid var(--line); border-radius:10px; background:var(--panel); }
 .home-product-preview img { display:block; width:100%; height:auto; }
@@ -254,7 +254,7 @@ body:has(.preview-banner) .header-space { height:154px; }
  .home-opening { padding-bottom:90px; }
  .home-feature { grid-template-columns:1fr; gap:28px; padding:60px 0 75px; }
  .feature-story { padding-top:0; max-width:640px; }
- .feature-heading { grid-template-columns:minmax(0,1fr) 140px; }
+ .feature-heading { grid-template-columns:minmax(0,1fr) 155px; }
  .home-signature { padding-top:55px; }
 }
 @media(max-width:600px) {
@@ -266,7 +266,7 @@ body:has(.preview-banner) .header-space { height:154px; }
  .home-opening { padding-bottom:65px; }
  .home-link { font-size:15px; }
  .home-feature { padding:48px 0 60px; gap:26px; }
- .feature-heading { grid-template-columns:minmax(0,1fr) clamp(95px, 29vw, 130px); column-gap:16px; }
+ .feature-heading { grid-template-columns:minmax(0,1fr) clamp(100px, 31vw, 140px); column-gap:16px; }
  .feature-heading h2 { font-size:clamp(27px, 7.5vw, 34px); }
  .feature-story p { font-size:17px; }
  .feature-story p:first-child { font-size:20px; }
