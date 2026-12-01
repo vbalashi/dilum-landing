@@ -321,3 +321,11 @@
 :root:is(:lang(ar), :lang(fa), :lang(ti)) .nl-hero h1 {
   line-height:1.35;
 }
+
+/* An editorial introduction to the growing library and experimental assistant. */
+.nl-extra { display:grid; grid-template-columns:1fr 1.1fr; gap:70px; border-top:1px solid var(--line); padding:70px 0; }
+.nl-extra h2 { font:400 clamp(32px,3.6vw,44px)/1.25 var(--serif); letter-spacing:-.04em; margin:0; }
+.nl-extra p:not(.eyebrow) { color:var(--muted); font:400 17px/1.85 var(--sans); margin:0 0 20px; max-width:540px; }
+.nl-extra .nl-assistant-note { font-size:13px; color:var(--nl-violet); }
+@media(max-width:800px) { .nl-extra { gap:35px; } }
+@media(max-width:600px) { .nl-extra { grid-template-columns:1fr; gap:20px; padding:45px 0; } }
