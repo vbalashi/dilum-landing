@@ -36,8 +36,9 @@ for(const [locale,config]of Object.entries(localeRegistry)){
   const self=new URL(`https://dilum.io${config.prefix}/${product}/`).href;
   assert.ok(html.includes(`rel="canonical" href="${self}"`),`${path}: canonical`);
   if(product==='2000nl'){
-   assert.ok(html.includes(`data-locale="${locale}"`),`${path}: form locale`);
-   assert.equal(html.includes('data-preview="true"'),process.env.SITE_PREVIEW==='true',`${path}: form preview isolation`);
+   assert.match(html, /class="nl-button" href="https:\/\/2000\.dilum\.io\/"/, `${path}: direct app link`);
+   assert.match(html, /id="waitlist"[^>]*>\s*<a class="nl-button" href="https:\/\/2000\.dilum\.io\/"/, `${path}: old waitlist links reach the app button`);
+   assert.doesNotMatch(html, /<form\b|data-waitlist|name="earlyTester"/, `${path}: waitlist intake removed`);
   }
   const catalogUrl=`${config.prefix}/products/`;
   assert.ok(html.includes(`href="${catalogUrl}"`),`${path}: localized catalog breadcrumb/menu`);
@@ -52,4 +53,4 @@ for(const [locale,config]of Object.entries(localeRegistry)){
   }
  }
 }
-console.log('PASS: all product locales, self-canonical, reciprocal hreflang, menus, cross-product links, forms and sitemap');
+console.log('PASS: all product locales, self-canonical, reciprocal hreflang, menus, cross-product links, direct app access and sitemap');

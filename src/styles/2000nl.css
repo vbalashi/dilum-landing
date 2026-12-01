@@ -176,18 +176,9 @@
 .nl-connected>p:not(.eyebrow) {
   max-width:720px
 }
-.nl-landing .waitlist-section {
-  padding:50px 0;
-  margin-top:0
-}
-.nl-landing .waitlist-submit {
-  background:#6951a7;
-  border-color:#6951a7;
-  color:white;
-  border-radius:7px
-}
-.nl-landing .waitlist-choice input {
-  accent-color:var(--nl-violet)
+.nl-final-action {
+  padding:35px 0 0;
+  scroll-margin-top:140px
 }
 .nl-faq {
   margin-top:35px;
@@ -288,12 +279,6 @@
 }
 .nl-connected h2 br {
   display:none
-}
-.nl-landing .waitlist-section {
-  padding:40px 0
-}
-.nl-landing .waitlist-section h2 {
-  font-size:31px
 }
 .nl-faq summary {
   font-size:17px

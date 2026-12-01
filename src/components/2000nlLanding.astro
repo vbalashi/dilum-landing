@@ -1,11 +1,11 @@
 ---
 import {ui} from '../i18n/ui';
-import Waitlist from './Waitlist.astro';
 import { nlCopy } from '../i18n/products/2000nl';
 import {productPath,productsPath} from '../i18n/pages';
 import type { Locale } from '../i18n/locales';
 const {locale='en'} = Astro.props as {locale?:Locale};
 const copy = nlCopy[locale];
+const appUrl = 'https://2000.dilum.io/';
 ---
 <div class="nl-landing">
  <nav class="breadcrumbs" aria-label={copy.breadcrumbsLabel}><a href={productsPath(locale)}>{ui[locale].products}</a><span aria-hidden="true">/</span><span aria-current="page">2000nl</span></nav>
@@ -14,8 +14,8 @@ const copy = nlCopy[locale];
   <p class="eyebrow">{copy.status}</p>
   <h1>{copy.heroFirst}<br/><em>{copy.heroSecond}</em></h1>
   <p class="nl-lead">{copy.lead}</p>
-  <div class="nl-actions"><a class="nl-button" href="#waitlist">{copy.join}<span aria-hidden="true">↗</span></a><a class="nl-secondary" href="#inside">{copy.explore}<span aria-hidden="true">↓</span></a></div>
-  <p class="nl-access">{copy.access}<a href="https://2000.dilum.io/">{copy.signIn}</a></p>
+  <div class="nl-actions"><a class="nl-button" href={appUrl}>{copy.openApp} <span aria-hidden="true">↗</span></a><a class="nl-secondary" href="#inside">{copy.explore}<span aria-hidden="true">↓</span></a></div>
+  <p class="nl-access">{copy.access}</p>
  </header>
  <figure class="nl-showcase" id="inside">
   <div class="nl-library-shot"><span class="nl-theme-image nl-image-light"><img src="/images/2000nl/desktop-light.jpg" alt={copy.libraryAlt} loading="eager"/></span><span class="nl-theme-image nl-image-dark"><img src="/images/2000nl/desktop-dark.jpg" alt={copy.libraryAlt} loading="eager"/></span></div>
@@ -27,7 +27,7 @@ const copy = nlCopy[locale];
   <div><p class="eyebrow">{copy.rememberStep}</p><h2>{copy.rememberTitle}</h2><p>{copy.rememberBody}</p></div>
  </section>
  <section class="nl-feature">
-  <div class="nl-feature-copy"><p class="eyebrow">{copy.builderEyebrow}</p><h2>{copy.builderTitleFirst}<br/>{copy.builderTitleSecond}</h2><p>{copy.builderBody}</p><p>{copy.builderMore}</p><a class="nl-secondary" href="#waitlist">{copy.feedback}</a></div>
+  <div class="nl-feature-copy"><p class="eyebrow">{copy.builderEyebrow}</p><h2>{copy.builderTitleFirst}<br/>{copy.builderTitleSecond}</h2><p>{copy.builderBody}</p><p>{copy.builderMore}</p></div>
   <figure class="nl-screen nl-builder"><span class="nl-theme-image nl-image-light"><img src="/images/2000nl/builder-mobile-light.jpg" alt={copy.builderCaption} loading="lazy"/></span><span class="nl-theme-image nl-image-dark"><img src="/images/2000nl/builder-mobile-dark.jpg" alt={copy.builderCaption} loading="lazy"/></span><figcaption>{copy.builderCaption}</figcaption></figure>
  </section>
  <section class="nl-feature nl-feature-reverse">
@@ -39,11 +39,11 @@ const copy = nlCopy[locale];
  <section class="nl-device-note"><h2>{copy.devicesTitle}</h2><p>{copy.devicesBody}</p><div class="nl-device-pair"><figure class="nl-device-desktop"><span class="nl-theme-image nl-image-light"><img src="/images/2000nl/desktop-light.jpg" alt={copy.libraryAlt} loading="lazy"/></span><span class="nl-theme-image nl-image-dark"><img src="/images/2000nl/desktop-dark.jpg" alt={copy.libraryAlt} loading="lazy"/></span></figure><figure class="nl-device-mobile"><span class="nl-theme-image nl-image-light"><img src="/images/2000nl/library-mobile-light.jpg" alt={copy.cardAlt} loading="lazy"/></span><span class="nl-theme-image nl-image-dark"><img src="/images/2000nl/library-mobile-dark.jpg" alt={copy.cardAlt} loading="lazy"/></span></figure></div></section>
  <section class="nl-connected-product"><div><p class="eyebrow">{copy.audiofilmsStatus}</p><h2>{copy.audiofilmsTitleFirst}<br/>{copy.audiofilmsTitleSecond}</h2><p>{copy.audiofilmsBody}</p><a class="nl-secondary" href={productPath('audiofilms',locale)}>{copy.audiofilmsLink}</a></div><figure><a href={productPath('audiofilms',locale)} aria-label={copy.audiofilmsLabel}><img src="/images/audiofilms/youtube-workspace.jpg" width="1590" height="825" loading="lazy" alt={copy.audiofilmsAlt}/></a></figure></section>
  <p class="nl-access">{copy.pontixIntro}<a href={productPath('pontix',locale)}>Pontix</a>{copy.pontixBody}</p>
- <Waitlist locale={locale} cta={copy.join.trim()}/>
+ <div class="nl-final-action" id="waitlist">
+  <a class="nl-button" href={appUrl}>{copy.openApp} <span aria-hidden="true">↗</span></a>
+ </div>
  <section class="nl-faq" aria-label={copy.faqLabel}>
-  <p class="eyebrow">{copy.faqEyebrow}</p>
-  <details><summary>{copy.faqAccessTitle}</summary><p>{copy.faqAccessFirst}<a href="https://2000.dilum.io/">{copy.faqAccessLink}</a>{copy.faqAccessLast}</p></details>
+  <details><summary>{copy.faqAccessTitle}</summary><p>{copy.access}</p></details>
   <details><summary>{copy.faqLanguagesTitle}</summary><p>{copy.faqLanguagesBody}</p></details>
-  <details><summary>{copy.faqTestingTitle}</summary><p>{copy.faqTestingBody}</p></details>
  </section>
 </div>
