@@ -4,11 +4,11 @@ export const productPages = {
   headline:'Spend your time learning words.',
   intro:'A prepared dictionary, flexible vocabulary exercises, and spaced repetition — without making every flashcard yourself.',
   sections:[
-   ['Start with useful vocabulary','The first learning dictionary is Dutch. Explore meanings and examples, then choose the vocabulary you want to practise.'],
+   ['Start with useful vocabulary','Start with 100 words and add your own as you build a personal dictionary across languages.'],
    ['Choose your practice','Work with words, translations, and expressions through different exercises based on the same dictionary material.'],
    ['Return to what needs practice','Spaced repetition helps organise review, while your learning progress stays with your account.'],
   ],
-  access:'Early access is currently by invitation. Opening the app takes you to sign-in; it does not guarantee immediate admission. You can request access using the form below.',
+  access:'2000nl is open to everyone at https://2000.dilum.io/.',
  },
  audiofilms:{
   headline:'Make a phrase worth repeating.',

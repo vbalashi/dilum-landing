@@ -7,64 +7,64 @@
         "file": "products/2000nl.ru.json",
         "status": "reviewed",
         "reviewer": "agent-assisted copy review; no native-speaker certification",
-        "sourceHash": "1e25934690a6f1dc3a186acb6aeb91ede773a6e6cec36c908fb7e794defe075b",
-        "translationHash": "1c773e92d1769686b5f512d99b7010a947bd813657c03fe3571d17eb1e1a79c2"
+        "sourceHash": "1866a81f52c13b3fa0d065f1f6507f3149a15625243c192ae9c46f7874cdee74",
+        "translationHash": "a8dafcfbf6cbf2fda41ee58acb4d14143ee496b740ce11caa96ee8f446e954ad"
       },
       "nl": {
         "file": "products/2000nl.nl.json",
         "status": "reviewed",
         "reviewer": "agent-assisted copy review; no native-speaker certification",
-        "sourceHash": "1e25934690a6f1dc3a186acb6aeb91ede773a6e6cec36c908fb7e794defe075b",
-        "translationHash": "a1e4a21b9a39d7e50b8ce081dbfcfc6070c7b3b35a6dc0809751248ffebd0938"
+        "sourceHash": "1866a81f52c13b3fa0d065f1f6507f3149a15625243c192ae9c46f7874cdee74",
+        "translationHash": "66ad82b57ec0728b580792a1940feb4ea74233ba0f21d249504c0bdda4cc4723"
       },
       "de": {
         "file": "products/2000nl.de.json",
         "status": "reviewed",
         "reviewer": "agent-assisted copy review; no native-speaker certification",
-        "sourceHash": "1e25934690a6f1dc3a186acb6aeb91ede773a6e6cec36c908fb7e794defe075b",
-        "translationHash": "a4c300d0373e3cb0ac5b1c13dcd8b2375188eb342040b0dcd7e8005fdeedf66b"
+        "sourceHash": "1866a81f52c13b3fa0d065f1f6507f3149a15625243c192ae9c46f7874cdee74",
+        "translationHash": "5c6e5a6d286ed0a48d87994ba44dde95746f40a93fd66720fba5b40d97ea740f"
       },
       "fr": {
         "file": "products/2000nl.fr.json",
         "status": "reviewed",
         "reviewer": "agent-assisted copy review; no native-speaker certification",
-        "sourceHash": "1e25934690a6f1dc3a186acb6aeb91ede773a6e6cec36c908fb7e794defe075b",
-        "translationHash": "71d5036d1f8f2df2aea4050e7529f4f099fc0e071a9c1f90f6f92891be18ee6a"
+        "sourceHash": "1866a81f52c13b3fa0d065f1f6507f3149a15625243c192ae9c46f7874cdee74",
+        "translationHash": "b70cab2a0fc8d0fdc6493b4f9bd5877ecaeba42d35a65fd433ff10fb1f0d04be"
       },
       "es": {
         "file": "products/2000nl.es.json",
         "status": "reviewed",
         "reviewer": "agent-assisted copy review; no native-speaker certification",
-        "sourceHash": "1e25934690a6f1dc3a186acb6aeb91ede773a6e6cec36c908fb7e794defe075b",
-        "translationHash": "3301d1f57981f78185617b2d949f2799e8ebfd78f8f2ab4017ac2f43e8409600"
+        "sourceHash": "1866a81f52c13b3fa0d065f1f6507f3149a15625243c192ae9c46f7874cdee74",
+        "translationHash": "821d7209b8859ad68a33bf9e0ba107f52af6456d714aebdc5196267bf06e12fb"
       },
       "pl": {
         "file": "products/2000nl.pl.json",
         "status": "reviewed",
         "reviewer": "agent-assisted copy review; no native-speaker certification",
-        "sourceHash": "1e25934690a6f1dc3a186acb6aeb91ede773a6e6cec36c908fb7e794defe075b",
-        "translationHash": "f499530fe0cc0b3b7615a4cb632b6797a14ef24c4655482f29a20bd3535955ad"
+        "sourceHash": "1866a81f52c13b3fa0d065f1f6507f3149a15625243c192ae9c46f7874cdee74",
+        "translationHash": "ef24b9d146e7b41223565c6a96b83facdcc2569a29aeaa86666142d436f56fd1"
       },
       "uk": {
         "file": "products/2000nl.uk.json",
         "status": "reviewed",
         "reviewer": "agent-assisted copy review; no native-speaker certification",
-        "sourceHash": "1e25934690a6f1dc3a186acb6aeb91ede773a6e6cec36c908fb7e794defe075b",
-        "translationHash": "90b38ee5d6dc39d946a38accec9965e97ad36b5c5e2f2f103e7729df1deecbd2"
+        "sourceHash": "1866a81f52c13b3fa0d065f1f6507f3149a15625243c192ae9c46f7874cdee74",
+        "translationHash": "3028939fe08b2732fa116a5b9db9dfdf56a1f1a27be2818a81a785df9be36a1f"
       },
       "it": {
         "file": "products/2000nl.it.json",
         "status": "reviewed",
         "reviewer": "agent-assisted copy review; no native-speaker certification",
-        "sourceHash": "1e25934690a6f1dc3a186acb6aeb91ede773a6e6cec36c908fb7e794defe075b",
-        "translationHash": "5397898879b8fe31ce4d48db3d781c65e31dc1cb40b187229d57598f0f5ab911"
+        "sourceHash": "1866a81f52c13b3fa0d065f1f6507f3149a15625243c192ae9c46f7874cdee74",
+        "translationHash": "9dddfa4a57a11a51678f2c728a6cd6a712418f1d1f7339c81b4b21d9a90c318d"
       },
       "pt": {
         "file": "products/2000nl.pt.json",
         "status": "reviewed",
         "reviewer": "agent-assisted copy review; no native-speaker certification",
-        "sourceHash": "1e25934690a6f1dc3a186acb6aeb91ede773a6e6cec36c908fb7e794defe075b",
-        "translationHash": "e541f1c924a1cc3969d63c83f1169b1d9ba321ef0c7f11bea9028108161413ae"
+        "sourceHash": "1866a81f52c13b3fa0d065f1f6507f3149a15625243c192ae9c46f7874cdee74",
+        "translationHash": "db9d652cf741940916458ab1c69d980aae2afe9dd34dff6b0d88a5f584b1ad8e"
       }
     }
   },
@@ -275,75 +275,6 @@
       }
     }
   },
-  "ui.waitlist": {
-    "sourceLocale": "en",
-    "sourceFile": "ui/waitlist.en.json",
-    "translations": {
-      "ru": {
-        "file": "ui/waitlist.ru.json",
-        "status": "reviewed",
-        "reviewer": "agent-assisted copy review; no native-speaker certification",
-        "sourceHash": "b14c7bf9ca0243b795dafbfbfb365a5f563d07a2a6b54e33d57d62d8beddff6c",
-        "translationHash": "ec8756c9c7dd995af3c67d244ff6d173bedf7a09b7fa46410195af3fbeedd17c"
-      },
-      "nl": {
-        "file": "ui/waitlist.nl.json",
-        "status": "reviewed",
-        "reviewer": "agent-assisted copy review; no native-speaker certification",
-        "sourceHash": "b14c7bf9ca0243b795dafbfbfb365a5f563d07a2a6b54e33d57d62d8beddff6c",
-        "translationHash": "bc6dfa8f722c783963759a71c203f502b8a6761c9af235653400e9d24ea1ee02"
-      },
-      "de": {
-        "file": "ui/waitlist.de.json",
-        "status": "reviewed",
-        "reviewer": "agent-assisted copy review; no native-speaker certification",
-        "sourceHash": "b14c7bf9ca0243b795dafbfbfb365a5f563d07a2a6b54e33d57d62d8beddff6c",
-        "translationHash": "8f31c60be2f570e088985c8c9f6f2b80437950bcacc92028c2f9727d5960045c"
-      },
-      "fr": {
-        "file": "ui/waitlist.fr.json",
-        "status": "reviewed",
-        "reviewer": "agent-assisted copy review; no native-speaker certification",
-        "sourceHash": "b14c7bf9ca0243b795dafbfbfb365a5f563d07a2a6b54e33d57d62d8beddff6c",
-        "translationHash": "f2b37fe4adb426fd89ec0475eb65a68bcf0e8cf01f7d2c99f31da6a68d72b61d"
-      },
-      "es": {
-        "file": "ui/waitlist.es.json",
-        "status": "reviewed",
-        "reviewer": "agent-assisted copy review; no native-speaker certification",
-        "sourceHash": "b14c7bf9ca0243b795dafbfbfb365a5f563d07a2a6b54e33d57d62d8beddff6c",
-        "translationHash": "393e36a50ef25386ae2bded832170e5d2dc09c851bce67f2ff821e785b2aac10"
-      },
-      "pl": {
-        "file": "ui/waitlist.pl.json",
-        "status": "reviewed",
-        "reviewer": "agent-assisted copy review; no native-speaker certification",
-        "sourceHash": "b14c7bf9ca0243b795dafbfbfb365a5f563d07a2a6b54e33d57d62d8beddff6c",
-        "translationHash": "342a613d78b1d9adbda623582f58d8c979950477c7702fa74b6703bbb806c6b7"
-      },
-      "uk": {
-        "file": "ui/waitlist.uk.json",
-        "status": "reviewed",
-        "reviewer": "agent-assisted copy review; no native-speaker certification",
-        "sourceHash": "b14c7bf9ca0243b795dafbfbfb365a5f563d07a2a6b54e33d57d62d8beddff6c",
-        "translationHash": "71e6fd5bc0de8cd23b65c55cfe6df474a3444b488cefffdafadeb485bdc7ee10"
-      },
-      "it": {
-        "file": "ui/waitlist.it.json",
-        "status": "reviewed",
-        "reviewer": "agent-assisted copy review; no native-speaker certification",
-        "sourceHash": "b14c7bf9ca0243b795dafbfbfb365a5f563d07a2a6b54e33d57d62d8beddff6c",
-        "translationHash": "2cc2c896532e88f6373d7f98a7cb75f45180de63e4b8577f2cfc4209e39640cf"
-      },
-      "pt": {
-        "file": "ui/waitlist.pt.json",
-        "status": "reviewed",
-        "reviewer": "agent-assisted copy review; no native-speaker certification",
-        "sourceHash": "b14c7bf9ca0243b795dafbfbfb365a5f563d07a2a6b54e33d57d62d8beddff6c",
-        "translationHash": "c90b4a17d99a4f3820b3eed7690d3de7752673b32b6a43b452d0c25f22db93c6"
-      }
-    }
-  },
   "page.products": {
     "sourceLocale": "en",
     "sourceFile": "catalog/products.en.json",
@@ -352,64 +283,64 @@
         "file": "catalog/products.ru.json",
         "status": "reviewed",
         "reviewer": "agent-assisted copy review; no native-speaker certification",
-        "sourceHash": "b4fa26e902c71ca2251a9f299dbbbe6c0a7a30de77eb3390e554243b4303b01e",
-        "translationHash": "75e59c069cc3ee74103966449f93e098eadd8d2576bc9e7a9cfb7e889e5abc03"
+        "sourceHash": "15aafaefd1fea1db62f89e25e29cd4005215fe261f7531b76edbed820735dc56",
+        "translationHash": "06d2172e3c637285ad377d9aa013ad006484823487aee7788d15a413a70bbd4c"
       },
       "nl": {
         "file": "catalog/products.nl.json",
         "status": "reviewed",
         "reviewer": "agent-assisted copy review; no native-speaker certification",
-        "sourceHash": "b4fa26e902c71ca2251a9f299dbbbe6c0a7a30de77eb3390e554243b4303b01e",
-        "translationHash": "c06457b54c5771ff7965249f0ee1e9aa8e72b123110f19bc343c2261c4536e34"
+        "sourceHash": "15aafaefd1fea1db62f89e25e29cd4005215fe261f7531b76edbed820735dc56",
+        "translationHash": "589401f1fbf3a7ce8195233503500bf86e153b5da921f98c8c934a117189c550"
       },
       "de": {
         "file": "catalog/products.de.json",
         "status": "reviewed",
         "reviewer": "agent-assisted copy review; no native-speaker certification",
-        "sourceHash": "b4fa26e902c71ca2251a9f299dbbbe6c0a7a30de77eb3390e554243b4303b01e",
-        "translationHash": "6f76555785a23640b2b574ad00c11dce96ab3dfd632486ad2a0c420e97f58c2c"
+        "sourceHash": "15aafaefd1fea1db62f89e25e29cd4005215fe261f7531b76edbed820735dc56",
+        "translationHash": "98c5aaa383f03cd53129b104092d25384251f4f8b454998d946612a3d160cb9c"
       },
       "fr": {
         "file": "catalog/products.fr.json",
         "status": "reviewed",
         "reviewer": "agent-assisted copy review; no native-speaker certification",
-        "sourceHash": "b4fa26e902c71ca2251a9f299dbbbe6c0a7a30de77eb3390e554243b4303b01e",
-        "translationHash": "e2209f96266bd24504415b42245e4409d9c72c455cce035b90a12d8a7c79397b"
+        "sourceHash": "15aafaefd1fea1db62f89e25e29cd4005215fe261f7531b76edbed820735dc56",
+        "translationHash": "c085f75796bd8a9bd9aee2a77e6f60a2ab2c559f1fd3b735112071d1132dcf90"
       },
       "es": {
         "file": "catalog/products.es.json",
         "status": "reviewed",
         "reviewer": "agent-assisted copy review; no native-speaker certification",
-        "sourceHash": "b4fa26e902c71ca2251a9f299dbbbe6c0a7a30de77eb3390e554243b4303b01e",
-        "translationHash": "75ff756138a54fcfe3fa5c4ae30b016bb1bf05df532c8b047eb963f06806c5b0"
+        "sourceHash": "15aafaefd1fea1db62f89e25e29cd4005215fe261f7531b76edbed820735dc56",
+        "translationHash": "0b24fd74cc720daa6e4946a11c594f0dacc7cca1ea78464887a4ae49b06fb516"
       },
       "pl": {
         "file": "catalog/products.pl.json",
         "status": "reviewed",
         "reviewer": "agent-assisted copy review; no native-speaker certification",
-        "sourceHash": "b4fa26e902c71ca2251a9f299dbbbe6c0a7a30de77eb3390e554243b4303b01e",
-        "translationHash": "37ad8db48e38d448353c900145f73355ccae89f270c2cb6293379e4fe8450abd"
+        "sourceHash": "15aafaefd1fea1db62f89e25e29cd4005215fe261f7531b76edbed820735dc56",
+        "translationHash": "90536304083d06a891749796fb6a143845351898cc67243a039484daa2210ab6"
       },
       "uk": {
         "file": "catalog/products.uk.json",
         "status": "reviewed",
         "reviewer": "agent-assisted copy review; no native-speaker certification",
-        "sourceHash": "b4fa26e902c71ca2251a9f299dbbbe6c0a7a30de77eb3390e554243b4303b01e",
-        "translationHash": "bafeda35bc3d9a7ddfb65fd3b062ee1607f9bfda39eabbf8a434506898415a35"
+        "sourceHash": "15aafaefd1fea1db62f89e25e29cd4005215fe261f7531b76edbed820735dc56",
+        "translationHash": "d6ef54c27109ce5ec5ded116d29c7581a3fc83b556169d96b5b22ae6b0255afc"
       },
       "it": {
         "file": "catalog/products.it.json",
         "status": "reviewed",
         "reviewer": "agent-assisted copy review; no native-speaker certification",
-        "sourceHash": "b4fa26e902c71ca2251a9f299dbbbe6c0a7a30de77eb3390e554243b4303b01e",
-        "translationHash": "bad3338b205c1088715913e7816a449028cb1b950a19a90d9e9b8bd557f7124d"
+        "sourceHash": "15aafaefd1fea1db62f89e25e29cd4005215fe261f7531b76edbed820735dc56",
+        "translationHash": "5f78778cb8547a5facc186845a6c38fa2df660720e51df10240cc197637c5a08"
       },
       "pt": {
         "file": "catalog/products.pt.json",
         "status": "reviewed",
         "reviewer": "agent-assisted copy review; no native-speaker certification",
-        "sourceHash": "b4fa26e902c71ca2251a9f299dbbbe6c0a7a30de77eb3390e554243b4303b01e",
-        "translationHash": "f7601c89eef8f1ac2bfd92896353bad3be22641d8c9479ca75577708b90fc4da"
+        "sourceHash": "15aafaefd1fea1db62f89e25e29cd4005215fe261f7531b76edbed820735dc56",
+        "translationHash": "10ac0d27c1734fe48a1f239ba08a8e2858a9fc20c3624e97251f288efcffa295"
       }
     }
   }

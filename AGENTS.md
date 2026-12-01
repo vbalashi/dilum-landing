@@ -6,7 +6,7 @@ Start at [README.md](README.md), then read only the relevant route.
 - Journal/content/CMS: [docs/editorial-workflow.md](docs/editorial-workflow.md).
 - Visual reading style: `src/layouts/Editorial.astro`, `src/styles/editorial.css`.
 - Authors/products: `src/lib/content.ts` plus their `src/pages/` routes.
-- Deploy: `.github/workflows/deploy.yml`; static pages plus the same-origin waitlist Function.
+- Deploy: `.github/workflows/deploy.yml`; static pages plus the retired waitlist endpoint.
 - Research/architecture: [docs/platform-decision.md](docs/platform-decision.md).
 - Shared strategy/idea bank: `/Users/khrustal/dev/2000nl-internal/docs/marketing/README.md`.
 - Product landing: `/Users/khrustal/dev/2000nl-landing/README.md`.
@@ -31,7 +31,7 @@ Validate production AND preview builds after changing draft filtering. Run
 mobile width and theme interaction for design changes. Test actual CMS save
 roundtrip after account authorization before claiming editor setup complete.
 
-Waitlist: `src/components/Waitlist.astro`, `src/scripts/waitlist.ts`, `functions/api/waitlist.js`, `server/waitlist.mjs`. Existing D1 signup storage, production binding only; preview/local submissions never write. Run `npm run test:waitlist`; retention remains owned by the existing scheduled cleanup Worker.
+Waitlist: `functions/api/waitlist.js` returns HTTP 410 and never writes to D1. Run `npm run test:waitlist`. Historical signup retention remains owned by the scheduled cleanup Worker.
 
 Local previews: install dependencies with `npm ci` inside each worktree; never
 symlink `node_modules` across checkouts. If typography differs from production,
