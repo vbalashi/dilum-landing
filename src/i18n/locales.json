@@ -8,5 +8,9 @@
  "pl":{"label":"Polski","short":"PL","prefix":"/pl"},
  "uk":{"label":"Українська","short":"UK","prefix":"/uk"},
  "it":{"label":"Italiano","short":"IT","prefix":"/it"},
- "pt":{"label":"Português","short":"PT","prefix":"/pt"}
+ "pt":{"label":"Português","short":"PT","prefix":"/pt"},
+ "tr":{"label":"Türkçe","short":"TR","prefix":"/tr","direction":"ltr"},
+ "ar":{"label":"العربية","short":"AR","prefix":"/ar","direction":"rtl"},
+ "fa":{"label":"فارسی","short":"FA","prefix":"/fa","direction":"rtl"},
+ "ti":{"label":"ትግርኛ","short":"TI","prefix":"/ti","direction":"ltr"}
 }

@@ -24,14 +24,19 @@ for(const path of pages){
 }
 const localeRegistry=JSON.parse(readFileSync('src/i18n/locales.json','utf8'));
 for(const [locale,config]of Object.entries(localeRegistry)){
+ const htmlLanguage=`<html lang="${locale}" dir="${config.direction ?? 'ltr'}"`;
  const catalogPath=`dist${config.prefix}/products/index.html`;
  const catalog=readFileSync(catalogPath,'utf8');
- assert.ok(catalog.includes(`<html lang="${locale}"`),`${catalogPath}: catalog language`);
+ assert.ok(catalog.includes(htmlLanguage),`${catalogPath}: catalog language and direction`);
  assert.ok(catalog.includes('data-language-switch'),`${catalogPath}: catalog language selector`);
+ assert.equal([...catalog.matchAll(/data-language-link=/g)].length,Object.keys(localeRegistry).length,`${catalogPath}: every locale is selectable`);
+ assert.match(catalog,/2000<span class="catalog-wordmark-accent">nl<\/span>/,`${catalogPath}: 2000nl wordmark`);
+ assert.match(catalog,/Audio<span class="catalog-wordmark-accent">Films<\/span>/,`${catalogPath}: AudioFilms wordmark`);
+ assert.match(catalog,/<img src="\/images\/pontix\/icon\.png"[^>]*>Pontix/,`${catalogPath}: Pontix icon with name`);
  for(const product of ['2000nl','audiofilms','pontix']){
   const path=`dist${config.prefix}/${product}/index.html`;
   const html=readFileSync(path,'utf8');
-  assert.ok(html.includes(`<html lang="${locale}"`),`${path}: page language`);
+  assert.ok(html.includes(htmlLanguage),`${path}: page language and direction`);
   assert.ok(html.includes('data-language-switch'),`${path}: language selector`);
   const self=new URL(`https://dilum.io${config.prefix}/${product}/`).href;
   assert.ok(html.includes(`rel="canonical" href="${self}"`),`${path}: canonical`);

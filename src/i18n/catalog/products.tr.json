@@ -1,0 +1,16 @@
+{
+  "metaTitle": "Ürünler",
+  "metaDescription": "Dilum Labs olarak geliştirdiğimiz dijital ürünler.",
+  "heading": "Ürünlerimiz",
+  "intro": "Önceliğimiz öğrenme. Birbiriyle bağlantılı bu projeler, alıştırmalarla, videolarla ve günlük hayatta karşılaştığımız kelimelerle sözcük dağarcığını geliştirmeye yardımcı oluyor.",
+  "explore": "{product} ürününü keşfet",
+  "nlKind": "Kelime alıştırmaları",
+  "nlStatus": "Birden fazla dil · Herkese açık",
+  "nlDescription": "Hazır sözlük içeriği, esnek alıştırmalar ve aralıklı tekrar. Her kartı tek tek hazırlamadan kelime çalış.",
+  "audioKind": "Videoyla pratik",
+  "audioStatus": "Geliştirme aşamasında",
+  "audioDescription": "Videodaki ifadeleri tekrarla, bilmediğin kelimelere bak ve kaldığın yerden devam et.",
+  "pontixKind": "Bağlam içinde çeviri",
+  "pontixStatus": "Geliştirme aşamasında",
+  "pontixDescription": "Okurken kelimeleri anlamaya yardımcı olan bir tarayıcı eklentisi fikri. Kelime alıştırmalarıyla bağlantısı geliştiriliyor."
+}
