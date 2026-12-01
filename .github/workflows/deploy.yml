@@ -28,6 +28,8 @@ jobs:
         env:
           SITE_PREVIEW: ${{ github.ref != 'refs/heads/main' }}
           INCLUDE_DRAFTS: 'false'
+          PUBLIC_PADDLE_CHECKOUT_MODE: ${{ github.ref == 'refs/heads/main' && 'live' || 'sandbox' }}
+          PUBLIC_PADDLE_LIVE_CLIENT_TOKEN: ${{ vars.PUBLIC_PADDLE_LIVE_CLIENT_TOKEN }}
       - run: npm run check:content
         env:
           SITE_PREVIEW: ${{ github.ref != 'refs/heads/main' }}

@@ -158,7 +158,7 @@ function initialize() {
 
   const params = new URLSearchParams(window.location.search);
   const preview = params.get('preview');
-  if (preview === 'month' || preview === 'year') {
+  if (root.dataset.mode === 'sandbox' && (preview === 'month' || preview === 'year')) {
     showPreview(preview, params.get('journey') === '1' ? root.dataset.previewReturnUrl : undefined);
     return;
   }

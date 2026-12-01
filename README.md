@@ -35,6 +35,14 @@ Navigation work: [plan and validation](docs/navigation-plan.md); [prepared artic
 
 Waitlist operations: [same-site form and existing storage](docs/waitlist-operations.md).
 
+## Production checkout
+
+The main-branch deploy builds `/checkout/` in Paddle Live mode using the
+`PUBLIC_PADDLE_LIVE_CLIENT_TOKEN` GitHub Actions variable. This Paddle.js token
+is public. The page accepts the provider's transaction link and returns to
+`https://2000.dilum.io/billing/return`. 2000NL controls new purchase availability
+and grants Premium from verified Paddle notifications.
+
 ## Sandbox checkout preview
 
 Start the site locally with `npm run dev -- --port 4328`. Visit

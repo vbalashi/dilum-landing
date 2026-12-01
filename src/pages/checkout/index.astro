@@ -29,6 +29,9 @@ const token = mode === 'live' ? import.meta.env.PUBLIC_PADDLE_LIVE_CLIENT_TOKEN 
 const returnUrl = mode === 'live' ? defaultReturn : checkoutReturnUrl(import.meta.env.PUBLIC_PADDLE_SANDBOX_RETURN_URL);
 const tokenPattern = mode === 'live' ? /^live_[a-zA-Z0-9]+$/ : /^test_[a-zA-Z0-9]+$/;
 const clientToken = returnUrl && tokenPattern.test(token ?? '') ? token : undefined;
+if (mode === 'live' && !clientToken) {
+  throw new Error('Production checkout needs a valid public Paddle Live client token.');
+}
 ---
 <!doctype html>
 <html lang="en">
