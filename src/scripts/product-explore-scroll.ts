@@ -10,7 +10,7 @@ document.addEventListener('click', (event) => {
   const margin = parseFloat(getComputedStyle(target).scrollMarginTop) || 0;
   const end = Math.max(0, target.getBoundingClientRect().top + start - margin);
   const started = performance.now();
-  const duration = 1000;
+  const duration = 2800;
   let cancelled = false;
   const cancel = () => { cancelled = true; cleanup(); };
   const cleanup = () => {
@@ -24,10 +24,10 @@ document.addEventListener('click', (event) => {
   const frame = (now: number) => {
     if (cancelled) return;
     const progress = Math.min((now - started) / duration, 1);
-    const eased = 1 - Math.pow(1 - progress, 3);
+    const eased = (1 - Math.cos(Math.PI * progress)) / 2;
     window.scrollTo(0, start + (end - start) * eased);
     if (progress < 1) requestAnimationFrame(frame);
     else cleanup();
   };
   requestAnimationFrame(frame);
-});
+}, {capture: true});
