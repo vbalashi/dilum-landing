@@ -1,5 +1,5 @@
 .nl-landing {
-  --nl-violet:#6951a7;
+  --nl-violet:var(--vocabulary-accent);
   padding-top:0
 }
 .nl-wordmark {
@@ -198,9 +198,6 @@
   color:var(--muted);
   font:400 17px/1.8 var(--sans)
 }
-:root[data-scheme=dark] .nl-landing {
-  --nl-violet:#b5a0e9
-}
 @media(max-width:800px) {
   .nl-feature,.nl-feature-reverse {
   gap:35px;
@@ -316,3 +313,11 @@
 .nl-device-pair figure { margin:0; border:1px solid var(--line); border-radius:10px; overflow:hidden; box-shadow:0 12px 35px #29203716 }
 .nl-device-pair img { display:block; width:100%; height:auto }
 @media(max-width:600px) { .nl-device-pair { gap:10px; grid-template-columns:minmax(0,1fr) minmax(0,33%) } }
+
+
+:root[dir='rtl'] .nl-showcase {
+  direction:ltr;
+}
+:root:is(:lang(ar), :lang(fa), :lang(ti)) .nl-hero h1 {
+  line-height:1.35;
+}

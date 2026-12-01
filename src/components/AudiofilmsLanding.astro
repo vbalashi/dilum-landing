@@ -5,11 +5,12 @@ import {productPath,productsPath} from '../i18n/pages';
 import type {Locale} from '../i18n/locales';
 const {locale='en'}=Astro.props as {locale?:Locale};
 const copy=productCopy['audiofilms'][locale];
+const [dictionaryLabelBefore,dictionaryLabelAfter]=copy.dictionaryEyebrow.split('2000nl');
 ---
 <div class="nl-landing af-landing">
  <nav class="breadcrumbs" aria-label={copy.breadcrumbsLabel}><a href={productsPath(locale)}>{ui[locale].products}</a><span aria-hidden="true">/</span><span aria-current="page">AudioFilms</span></nav>
  <header class="nl-hero">
-  <p class="nl-wordmark af-wordmark">Audio<span>Films</span><small>{copy.tagline}</small></p>
+  <p class="nl-wordmark af-wordmark"><bdi dir="ltr">Audio<span>Films</span></bdi><small>{copy.tagline}</small></p>
   <p class="eyebrow">{copy.status}</p>
   <h1>{copy.heroFirst}<br/><em>{copy.heroSecond}</em></h1>
   <p class="nl-lead">{copy.lead}</p>
@@ -18,7 +19,7 @@ const copy=productCopy['audiofilms'][locale];
  </header>
  <figure class="af-workspace" id="af-preview">
   <img src="/images/audiofilms/youtube-workspace.jpg" width="1590" height="825" fetchpriority="high" alt={copy.workspaceAlt}/>
-  <figcaption>{copy.captionFirst}<a href="https://www.youtube.com/watch?v=W2QGZdlXuBg">LUBACH</a>{copy.captionLast}</figcaption>
+  <figcaption>{copy.captionFirst}<a href="https://www.youtube.com/watch?v=W2QGZdlXuBg"><bdi dir="ltr">LUBACH</bdi></a>{copy.captionLast}</figcaption>
  </figure>
  <section class="nl-steps" aria-label={copy.stepsLabel}>
   <div><p class="eyebrow">{copy.listenStep}</p><h2>{copy.listenTitle}</h2><p>{copy.listenBody}</p></div>
@@ -30,7 +31,7 @@ const copy=productCopy['audiofilms'][locale];
   <figure class="af-ribbon-shot"><img src="/images/audiofilms/phrase-ribbon.jpg" width="1002" height="208" loading="lazy" alt={copy.ribbonAlt}/></figure>
  </section>
  <section class="nl-feature af-dictionary-feature">
-  <div class="nl-feature-copy"><p class="eyebrow">{copy.dictionaryEyebrow}</p><h2>{copy.dictionaryTitleFirst}<br/>{copy.dictionaryTitleSecond}</h2><p>{copy.dictionaryFirst}<a href={productPath('2000nl',locale)}>2000nl</a>{copy.dictionaryLast}</p><p>{copy.dictionaryMore}</p><a class="nl-secondary" href={productPath('2000nl',locale)}>{copy.dictionaryLink}</a></div>
+  <div class="nl-feature-copy"><p class="eyebrow">{dictionaryLabelBefore}<bdi dir="ltr" class="inline-wordmark">2000nl</bdi>{dictionaryLabelAfter}</p><h2>{copy.dictionaryTitleFirst}<br/>{copy.dictionaryTitleSecond}</h2><p>{copy.dictionaryFirst}<a href={productPath('2000nl',locale)}><bdi dir="ltr">2000nl</bdi></a>{copy.dictionaryLast}</p><p>{copy.dictionaryMore}</p><a class="nl-secondary" href={productPath('2000nl',locale)}>{copy.dictionaryLink}</a></div>
   <figure class="af-dictionary-shot"><img src="/images/audiofilms/dictionary-lookup.jpg" width="435" height="285" loading="lazy" alt={copy.dictionaryAlt}/></figure>
  </section>
  <section class="af-status"><p class="eyebrow">{copy.statusEyebrow}</p><h2>{copy.statusTitleFirst}<br/>{copy.statusTitleSecond}</h2><p>{copy.statusBody}</p><p>{copy.statusMore}<a href="mailto:contact@dilum.io?subject=AudioFilms%20early%20testing">{copy.statusContact}</a></p></section>

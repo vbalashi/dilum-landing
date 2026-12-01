@@ -52,7 +52,7 @@ if (mode === 'live' && !clientToken) {
       data-preview-return-url={import.meta.env.DEV ? 'http://127.0.0.1:3100/dev/checkout-preview' : undefined}>
       <header class="checkout-heading">
         <div class="checkout-bar">
-        <a class="back" id="checkout-back" href={returnUrl ?? defaultReturn}><span aria-hidden="true">←</span> Back to 2000NL</a>
+        <a class="back" id="checkout-back" href={returnUrl ?? defaultReturn}><span aria-hidden="true">←</span> Back to 2000nl</a>
           <button class="theme-cycle" data-theme-cycle type="button" aria-label="Change color theme">
             <span data-theme-icon="system" aria-hidden="true" set:html={monitor} />
             <span data-theme-icon="light" aria-hidden="true" set:html={sun} />
@@ -63,7 +63,7 @@ if (mode === 'live' && !clientToken) {
           <a class="wordmark" href="/2000nl/" aria-label="About 2000nl">2000<span>nl</span></a>
           <h1>Payment details</h1>
           {mode === 'sandbox' && <p>Sandbox checkout. No real charge.</p>}
-          <p>Pay for your 2000NL account and return to the app when you’re done.</p>
+          <p>Pay for your 2000nl account and return to the app when you’re done.</p>
         </div>
       </header>
 

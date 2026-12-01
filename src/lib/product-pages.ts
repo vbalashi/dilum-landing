@@ -15,7 +15,7 @@ export const productPages = {
   intro:'An experimental YouTube shadowing extension: replay phrases, check translations and keep useful vocabulary for practice in 2000nl.',
   sections:[
    ['Practise in context','Video gives words a voice and a situation. The project focuses on repeating phrases without constantly losing your place.'],
-   ['Connect watching and vocabulary','The direction is shared dictionary lookup and learning progress with 2000 NL. Available client features and public access are announced separately.'],
+   ['Connect watching and vocabulary','The direction is shared dictionary lookup and learning progress with 2000nl. Available client features and public access are announced separately.'],
   ],
   access:'AudioFilms is in development. Contact us if you would like to hear about access; no public installation link is offered here yet.',
  },

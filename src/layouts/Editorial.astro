@@ -1,6 +1,6 @@
 ---
 import LanguageSwitch from '../components/LanguageSwitch.astro';
-import {isLocale} from '../i18n/locales';
+import {isLocale,localeDirection} from '../i18n/locales';
 import {ui} from '../i18n/ui';
 import {pageAlternates,defaultPagePath,productsPath,type PageId} from '../i18n/pages';
 import { ClientRouter } from 'astro:transitions';
@@ -29,7 +29,7 @@ const navigation = [
 const themes = [{id:'system',icon:monitor},{id:'light',icon:sun},{id:'dark',icon:moon}];
 ---
 <!doctype html>
-<html lang={lang}>
+<html lang={locale} dir={localeDirection(locale)}>
 <head>
 <meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>{title} · Dilum Labs</title><meta name="description" content={description}/>
@@ -56,7 +56,7 @@ const themes = [{id:'system',icon:monitor},{id:'light',icon:sun},{id:'dark',icon
 <div class="site-header" transition:persist={`studio-header-${locale}-${translationKey??(articleAlternates?canonical:'none')}`}>
 {preview && <div class="preview-banner">{privatePreview?text.previewPrivate:text.previewPublic} <span aria-hidden="true">·</span> {privatePreview?text.privateOnly:text.publishedOnly}</div>}
 <header class="masthead">
-  <a class="brand" href="/" aria-label={text.home}>dilum<span>io</span><small>{text.brand}</small></a>
+  <a class="brand" href="/" aria-label={text.home}><bdi dir="ltr">dilum<span>io</span></bdi><small>{text.brand}</small></a>
   <nav aria-label={text.navigation}>{navigation.map(item=><a href={item.url} aria-current={item.active?'page':undefined}>{item.label}{locale!=='en'&&!('translated' in item)&&<span class="nav-language" lang="en" title={text.english}>EN</span>}</a>)}</nav>
   <LanguageSwitch pageId={translationKey} locale={locale} articleVariants={articleAlternates}/>
   <button class="theme-cycle" type="button" data-theme-cycle aria-label={text.themePrompt.replace('{current}',text.themeSystem).replace('{next}',text.themeLight)} title={text.themePrompt.replace('{current}',text.themeSystem).replace('{next}',text.themeLight)}>
