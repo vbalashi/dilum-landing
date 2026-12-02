@@ -81,8 +81,8 @@ a:hover { color: var(--accent); }
 .story-card h2, .story-card h3 { margin:0 0 18px; font:500 clamp(28px,3.2vw,38px)/1.35 var(--serif); letter-spacing:-.025em; text-wrap:pretty; }
 .story-card h2 a, .story-card h3 a { text-decoration:none; }
 .story-card p { margin:0 0 20px; max-width:660px; font-size:18px; line-height:1.75; color:var(--muted); }
-.story-languages { display:flex; flex-wrap:wrap; gap:0 24px; margin:0; padding:0; list-style:none; }
-.story-languages a { display:inline-flex; align-items:center; min-height:44px; padding:0; }
+.story-card .story-alternates { margin:8px 0 0; font-size:16px; }
+.story-alternates .text-link { display:inline-flex; align-items:center; min-height:44px; padding:0; }
 .draft-label { display:inline-block; border:1px solid var(--line); padding:3px 8px; font:500 12px/1.6 var(--sans); color:var(--muted); letter-spacing:.03em; }
 .empty { padding:30px 0; color:var(--muted); font-size:18px; line-height:1.75; }
 /* A studio front page, using the very same editorial vocabulary. */
@@ -305,12 +305,12 @@ body:has(.preview-banner) .header-space { height:154px; }
 .nav-language{display:inline-block;margin-inline-start:4px;font:500 9px/1 var(--sans);vertical-align:super;color:var(--muted);direction:ltr;unicode-bidi:isolate;}
 
 /* Adjacent Markdown images ending in -dark show the matching theme. */
-.reading img + img[src$='-dark.png'] { display:none; }
-:root[data-scheme='dark'] .reading img:has(+ img[src$='-dark.png']) { display:none; }
-:root[data-scheme='dark'] .reading img + img[src$='-dark.png'] { display:inline; }
+.reading img + img:is([src$='-dark.png'],[data-theme-image='dark']) { display:none; }
+:root[data-scheme='dark'] .reading img:has(+ img:is([src$='-dark.png'],[data-theme-image='dark'])) { display:none; }
+:root[data-scheme='dark'] .reading img + img:is([src$='-dark.png'],[data-theme-image='dark']) { display:inline; }
 @media (prefers-color-scheme: dark) {
-  :root:not([data-scheme]) .reading img:has(+ img[src$='-dark.png']) { display:none; }
-  :root:not([data-scheme]) .reading img + img[src$='-dark.png'] { display:inline; }
+  :root:not([data-scheme]) .reading img:has(+ img:is([src$='-dark.png'],[data-theme-image='dark'])) { display:none; }
+  :root:not([data-scheme]) .reading img + img:is([src$='-dark.png'],[data-theme-image='dark']) { display:inline; }
 }
 
 

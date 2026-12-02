@@ -1,6 +1,7 @@
 ---
 import {articleAlternates,visibleArticles,journalArticles,topics,authors,dateLabel} from '../lib/content';
-import {locales} from '../i18n/locales';
+const languageNames=new Intl.DisplayNames('en',{type:'language'});
+const languageList=new Intl.ListFormat('en',{style:'long',type:'conjunction'});
 const {selected=''}=Astro.props;
 const entries=await visibleArticles();
 const articles=journalArticles(entries);
@@ -15,27 +16,35 @@ const count=articles.filter(a=>!selected||a.data.category===selected).length;
   <p class="sr-only" data-journal-status role="status">{count} {count===1?'article':'articles'}</p>
   <div class="journal-results">
     {articles.map(a => {
-      const variants=articleAlternates(entries,a);
+      const variants=articleAlternates(entries,a).filter(([locale])=>locale!==a.data.lang);
+      const languages=variants
+        .map(([locale,href])=>({locale,href,name:languageNames.of(locale)??locale}))
+        .sort((a,b)=>a.name.localeCompare(b.name,'en'));
+      const languageParts=languageList.formatToParts(languages.map(language=>language.name));
       const path=`/blog/${a.data.slug}/`;
       return (
         <article class="story-card" data-article-topic={a.data.category} hidden={!!selected&&selected!==a.data.category}>
           <div class="meta">
             <span>{topics.find(t=>t.slug===a.data.category)?.name}</span>
             <span>{dateLabel(a.data.date)}</span>
-            {variants.length===0&&<span>{a.data.lang==='ru'?'In Russian':'In English'}</span>}
+            <span>In {languageNames.of(a.data.lang)??a.data.lang}</span>
             {a.data.draft&&<span class="draft-label">Working draft</span>}
           </div>
           <div>
             <h2 lang={a.data.lang}><a href={path}>{a.data.title}</a></h2>
             <p lang={a.data.lang}>{a.data.description}</p>
             {a.data.author&&<p>By <a href={`/authors/${a.data.author}/`}>{authors.find(p=>p.slug===a.data.author)?.name}</a></p>}
-            {variants.length>0 ? (
-              <ul class="story-languages" aria-label="Article languages" role="list">
-                {variants.map(([locale,href])=>(
-                  <li><a class="text-link" href={href} lang={locale} hreflang={locale}>{locales[locale].label}</a></li>
-                ))}
-              </ul>
-            ) : <a class="text-link" href={path}>Read the story →</a>}
+            <a class="text-link" href={path}>Read the story →</a>
+            {languages.length>0&&(
+              <p class="story-alternates">
+                Read this article also in{' '}
+                {languageParts.map(part => {
+                  if(part.type==='literal') return part.value;
+                  const language=languages.find(item=>item.name===part.value)!;
+                  return <a class="text-link" href={language.href} lang="en" hreflang={language.locale}>{part.value}</a>;
+                })}.
+              </p>
+            )}
           </div>
         </article>
       );
