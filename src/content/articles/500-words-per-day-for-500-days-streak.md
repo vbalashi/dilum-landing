@@ -21,9 +21,7 @@ He was using Anki, and I noticed he was reviewing more than 500 cards a day on a
 
 I am still proud of my progress:
 
-![](/images/ghost-6b09e5e9a0a47c0001e101cf-fc167d19ea49b3a7fe61.png)
-
-![](/images/ghost-6b09e5e9a0a47c0001e101cf-52fa5f0739ccff8defd4.png)
+<figure><img src="/images/ghost-6b09e5e9a0a47c0001e101cf-52fa5f0739ccff8defd4.png" alt=""><img src="/images/ghost-6b09e5e9a0a47c0001e101cf-fc167d19ea49b3a7fe61.png" alt="" data-theme-image="dark"></figure>
 
 I know it’s not even close to what the aforementioned guy on Reddit did, but this is my own progress. And I keep progressing.
 
