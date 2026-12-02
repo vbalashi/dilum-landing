@@ -8,13 +8,13 @@ lang: en
 products: []
 slug: ghost-webhook-staging-test-20261202
 title: Dilum webhook staging verification
-updated: '2026-12-02T11:38:22+00:00'
+updated: '2026-12-02T11:39:11+00:00'
 ---
 
 Synthetic article for checking the Ghost to Dilum staging pipeline.
 
-## First revision
+## Second revision
 
-Stage publish marker A.
+Stage update marker B.
 
 <figure><img src="/images/ghost-webhook-staging-test-20261202-627fe168f84c44250bfc.png" alt="Staging sample image"><figcaption>Staging image caption</figcaption></figure>
