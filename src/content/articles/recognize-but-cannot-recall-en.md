@@ -14,7 +14,7 @@ translationGroup: recognize-but-cannot-recall
 draft: false
 ---
 
-In an experiment by Akifumi Yanagisawa, 18 students learned made-up English words. Each word came with a picture that showed what it meant. When the students later saw the pictures on a test, they were more likely to name the words they’d already practised recalling from the pictures. Sounds obvious? It worked. The trick is to practise before you need the word. [Yanagisawa’s study, 2016](https://doi.org/10.20806/katejournal.30.0_139?ref=ghost.nuc).
+In an experiment by Akifumi Yanagisawa, 18 students learned made-up English words. Each word came with a picture that showed what it meant. When the students later saw the pictures on a test, they were more likely to name the words they’d already practised recalling from the pictures. Sounds obvious? It worked. The trick is to practise before you need the word. [Yanagisawa’s study, 2016](https://doi.org/10.20806/katejournal.30.0_139).
 
 The other day I took the KNM exam, the Dutch society part of my A2 integration exams. One question was about a father and his child. I’d seen the word *opvoeden* plenty of times, but I drew a blank. Was the father raising his child? Or did the question have something to do with paying for the child’s education?
 
@@ -28,4 +28,4 @@ I was glad I remembered plenty of other words, though. I’d made my own KNM voc
 
 I can’t take credit for the idea. You put together a list for yourself once, and someone else can pick it up and start practising right away. The KNM collection is ready to try. You can make your own collections, too.
 
-If you’d like to give 2000nl a go, [try it here](https://dilum.io/2000nl/?ref=ghost.nuc#waitlist).
+If you’d like to give 2000nl a go, [try it here](https://dilum.io/2000nl/#waitlist).
