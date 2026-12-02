@@ -1,18 +1,19 @@
 ---
 title: Как подготовить карточку нидерландского слова
 slug: vocabulary-card-dutch
-description: "Разбираем слово missen в словаре Dilum Nederlands: как из значения
-  и примера составить понятную карточку."
-date: 2026-11-16
+description: 'Разбираем слово missen в словаре Dilum Nederlands: как из значения и
+  примера составить понятную карточку.'
+date: '2026-11-16T00:00:00+00:00'
+updated: '2026-12-02T12:27:03+00:00'
+author: nikolai-khrustalev
 category: learning
 lang: ru
+products:
+- 2000nl
 translationGroup: vocabulary-card-dutch
 draft: false
-products:
-  - 2000nl
-updated: 2026-11-16
-author: nikolai-khrustalev
 ---
+
 Нидерландское слово **missen** можно перевести и как «не успеть», и как «скучать». Если записать оба перевода на одной карточке, при повторении будет трудно понять, какой из них подходит.
 
 Посмотрим на *missen* в нашем учебном словаре **Dilum Nederlands**. В статье пять значений; разберём два и попробуем составить задания на их основе.
@@ -28,8 +29,8 @@ author: nikolai-khrustalev
 
 То есть не попасть на событие или не застать его; также не успеть на транспорт. Вот два примера из словаря:
 
-- **Door de vertraging miste ze het begin van de film.** Из-за задержки она пропустила начало фильма.
-- **Ik wil de laatste trein niet missen.** Я не хочу опоздать на последний поезд.
+* **Door de vertraging miste ze het begin van de film.** Из-за задержки она пропустила начало фильма.
+* **Ik wil de laatste trein niet missen.** Я не хочу опоздать на последний поезд.
 
 Теперь сравните записи:
 
@@ -49,7 +50,7 @@ author: nikolai-khrustalev
 
 А если хочется вспомнить само нидерландское слово, попробуйте задание с пропуском:
 
-> **Вопрос:** Вставьте глагол со значением «не успеть на поезд»: Ik wil de laatste trein niet ___.
+> **Вопрос:** Вставьте глагол со значением «не успеть на поезд»: Ik wil de laatste trein niet \_\_\_.
 >
 > **Ответ:** missen.
 
