@@ -7,7 +7,7 @@ export const topics = [
   {slug:'professional-practice',name:'Professional practice',description:'Software, AI, information, requirements, and the work of making things useful.'},
   {slug:'studio-notes',name:'Studio notes',description:'Notes on independent work, a family business, and finding our way.'},
   {slug:'learning',name:'Learning',description:'Language learning, useful vocabulary, and practice that fits everyday life.'},
-];
+] as const;
 export const authors = [
   {slug:'nikolai-khrustalev',name:'Nikolai Khrustalev',role:'Product builder · solutions engineering',bio:'I build digital products and work with AI, data, and enterprise solutions. Here I write about the products we make and the decisions behind them.',link:'https://www.linkedin.com/in/khrustalev/'},
   {slug:'olesia-khrustaleva',name:'Olesia Khrustaleva',role:'Business analysis · requirements and quality',bio:'My work connects business needs, requirements, testing, and the people building software. This is a place for that experience and our shared projects.',link:null},
@@ -33,6 +33,18 @@ export async function visibleArticles() {
   return entries.filter(a => privatePreview || !a.data.draft).sort((a,b)=>b.data.date.getTime()-a.data.date.getTime());
 }
 export const dateLabel = (date:Date, lang='en') => new Intl.DateTimeFormat(lang,{year:'numeric',month:'long',day:'numeric',timeZone:'UTC'}).format(date);
+
+type ArticleEntry = Awaited<ReturnType<typeof visibleArticles>>[number];
+
+export function articleTopics(entry: ArticleEntry) {
+  return [...new Set([entry.data.category, ...(entry.data.categories ?? [])])];
+}
+
+export function journalTopics(entries: ArticleEntry[], entry: ArticleEntry) {
+  const group = entry.data.translationGroup;
+  if (!group) return articleTopics(entry);
+  return [...new Set(entries.filter(candidate => candidate.data.translationGroup === group).flatMap(articleTopics))];
+}
 
 export function articleAlternates(entries: Awaited<ReturnType<typeof visibleArticles>>, entry: Awaited<ReturnType<typeof visibleArticles>>[number]) {
   const group=entry.data.translationGroup;

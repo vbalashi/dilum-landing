@@ -40,8 +40,8 @@ function updatePage() {
   if (archive) {
     const topic = location.pathname.match(/^\/blog\/topics\/([^/]+)\//)?.[1] || '';
     let count = 0;
-    archive.querySelectorAll<HTMLElement>('[data-article-topic]').forEach(card => {
-      card.hidden = !!topic && card.dataset.articleTopic !== topic;
+    archive.querySelectorAll<HTMLElement>('[data-article-topics]').forEach(card => {
+      card.hidden = !!topic && !card.dataset.articleTopics?.split(' ').includes(topic);
       if (!card.hidden) count++;
     });
     archive.querySelectorAll<HTMLElement>('[data-journal-topic]').forEach(link => {

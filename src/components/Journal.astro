@@ -1,11 +1,11 @@
 ---
-import {articleAlternates,visibleArticles,journalArticles,topics,authors,dateLabel} from '../lib/content';
+import {articleAlternates,visibleArticles,journalArticles,journalTopics,topics,authors,dateLabel} from '../lib/content';
 const languageNames=new Intl.DisplayNames('en',{type:'language'});
 const languageList=new Intl.ListFormat('en',{style:'long',type:'conjunction'});
 const {selected=''}=Astro.props;
 const entries=await visibleArticles();
-const articles=journalArticles(entries);
-const count=articles.filter(a=>!selected||a.data.category===selected).length;
+const articles=journalArticles(entries).map(entry=>({entry,assignedTopics:journalTopics(entries,entry)}));
+const count=articles.filter(({assignedTopics})=>!selected||assignedTopics.some(topic=>topic===selected)).length;
 ---
 <section class="wrap journal" data-journal transition:persist="journal-archive">
   <header class="journal-heading"><h1>Journal</h1><p>Products, practice, and life in an independent studio.</p></header>
@@ -15,7 +15,7 @@ const count=articles.filter(a=>!selected||a.data.category===selected).length;
   </nav>
   <p class="sr-only" data-journal-status role="status">{count} {count===1?'article':'articles'}</p>
   <div class="journal-results">
-    {articles.map(a => {
+    {articles.map(({entry:a,assignedTopics}) => {
       const variants=articleAlternates(entries,a).filter(([locale])=>locale!==a.data.lang);
       const languages=variants
         .map(([locale,href])=>({locale,href,name:languageNames.of(locale)??locale}))
@@ -23,9 +23,11 @@ const count=articles.filter(a=>!selected||a.data.category===selected).length;
       const languageParts=languageList.formatToParts(languages.map(language=>language.name));
       const path=`/blog/${a.data.slug}/`;
       return (
-        <article class="story-card" data-article-topic={a.data.category} hidden={!!selected&&selected!==a.data.category}>
+        <article class="story-card" data-article-topics={assignedTopics.join(' ')} hidden={!!selected&&!assignedTopics.some(topic=>topic===selected)}>
           <div class="meta">
-            <span>{topics.find(t=>t.slug===a.data.category)?.name}</span>
+            <span class="story-topics">{assignedTopics.map(slug=>(
+              <a href={`/blog/topics/${slug}/`}>{topics.find(topic=>topic.slug===slug)?.name}</a>
+            ))}</span>
             <span>{dateLabel(a.data.date)}</span>
             <span>In {languageNames.of(a.data.lang)??a.data.lang}</span>
             {a.data.draft&&<span class="draft-label">Working draft</span>}

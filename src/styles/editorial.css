@@ -78,6 +78,7 @@ a:hover { color: var(--accent); }
 .story-card { display:grid; grid-template-columns:190px minmax(0,1fr); gap:40px; padding:42px 0; border-bottom:1px solid var(--line); }
 .meta { color:var(--muted); font:400 14px/1.7 var(--sans); display:flex; flex-direction:column; align-items:flex-start; gap:5px; }
 .meta br { display:none; }
+.story-topics { display:flex; flex-wrap:wrap; gap:4px 14px; }
 .story-card h2, .story-card h3 { margin:0 0 18px; font:500 clamp(28px,3.2vw,38px)/1.35 var(--serif); letter-spacing:-.025em; text-wrap:pretty; }
 .story-card h2 a, .story-card h3 a { text-decoration:none; }
 .story-card p { margin:0 0 20px; max-width:660px; font-size:18px; line-height:1.75; color:var(--muted); }
