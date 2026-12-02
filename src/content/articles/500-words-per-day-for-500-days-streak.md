@@ -4,7 +4,7 @@ slug: 500-words-per-day-for-500-days-streak
 description: A 500-day Anki streak got me thinking about my own 80-day streak in 2000nl
   and why I built a different way to practise vocabulary.
 date: '2026-12-02T13:17:56+00:00'
-updated: '2026-12-02T13:29:55+00:00'
+updated: '2026-12-02T13:39:46+00:00'
 author: nikolai-khrustalev
 category: our-products
 lang: en
@@ -22,6 +22,8 @@ He was using Anki, and I noticed he was reviewing more than 500 cards a day on a
 I am still proud of my progress:
 
 ![](/images/ghost-6b09e5e9a0a47c0001e101cf-fc167d19ea49b3a7fe61.png)
+
+![](/images/ghost-6b09e5e9a0a47c0001e101cf-52fa5f0739ccff8defd4.png)
 
 I know it’s not even close to what the aforementioned guy on Reddit did, but this is my own progress. And I keep progressing.
 
