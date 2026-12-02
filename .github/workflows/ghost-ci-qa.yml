@@ -1,0 +1,36 @@
+name: Deploy Ghost QA
+on:
+  push:
+    branches: [codex/ghost-ci-qa]
+permissions:
+  contents: read
+concurrency:
+  group: dilum-ghost-qa-pages
+  cancel-in-progress: false
+jobs:
+  build:
+    if: github.ref == 'refs/heads/codex/ghost-ci-qa'
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    env:
+      SITE_PREVIEW: 'true'
+      INCLUDE_DRAFTS: 'false'
+      PUBLIC_PADDLE_CHECKOUT_MODE: sandbox
+      ASTRO_TELEMETRY_DISABLED: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - run: npm run check:content
+      - uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          wranglerVersion: '4.101.0'
+          command: pages deploy dist --project-name=dilum-ghost-qa --branch=qa --commit-hash=${{ github.sha }}
