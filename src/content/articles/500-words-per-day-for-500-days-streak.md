@@ -1,17 +1,10 @@
 ---
 title: 500 words per day for 500 days streak
 slug: 500-words-per-day-for-500-days-streak
-description: 'It’s huge for me indeed. A guy on Reddit recently told everyone that
-  he was proud of reaching C1 in German and that what helped him a lot was reviewing
-  vocabulary every single day for 500 days straight. Awesome. Not unique, but awesome.
-  I’d say he’s somewhere in the top 0.0001% of flashcard learners.
-
-
-  He was using Anki, and I noticed he was reviewing more than 500 cards a day on average.
-  I have never been able to match that pace, and that’s partly because I spent too
-  much time looking for words'
+description: A 500-day Anki streak got me thinking about my own 80-day streak in 2000nl
+  and why I built a different way to practise vocabulary.
 date: '2026-12-02T13:17:56+00:00'
-updated: '2026-12-02T13:17:56+00:00'
+updated: '2026-12-02T13:29:55+00:00'
 author: nikolai-khrustalev
 category: our-products
 lang: en
