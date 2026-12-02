@@ -16,6 +16,9 @@ author: nikolai-khrustalev
 category: our-products
 lang: en
 products: []
+categories:
+- our-products
+- learning
 draft: false
 ---
 
