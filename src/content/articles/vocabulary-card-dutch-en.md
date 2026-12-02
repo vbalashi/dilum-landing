@@ -1,23 +1,24 @@
 ---
 title: How to Make a Dutch Vocabulary Card
 slug: vocabulary-card-dutch-en
-description: Explore the Dutch word missen and turn a dictionary meaning and
-  example into a useful vocabulary card.
-date: 2026-11-16
+description: Explore the Dutch word missen and turn a dictionary meaning and example
+  into a useful vocabulary card.
+date: '2026-11-16T00:00:00+00:00'
+updated: '2026-12-02T12:27:01+00:00'
+author: nikolai-khrustalev
 category: learning
 lang: en
+products:
+- 2000nl
 translationGroup: vocabulary-card-dutch
 draft: false
-updated: 2026-11-16
-author: nikolai-khrustalev
-products:
-  - 2000nl
 crossposts:
-  - platform: Substack
-    url: https://nikolkox.substack.com/p/how-to-make-a-dutch-vocabulary-card
-  - platform: Medium
-    url: https://medium.com/@vbalashi/how-to-make-a-dutch-vocabulary-card-edaa5be31ef3
+- platform: Substack
+  url: https://nikolkox.substack.com/p/how-to-make-a-dutch-vocabulary-card
+- platform: Medium
+  url: https://medium.com/@vbalashi/how-to-make-a-dutch-vocabulary-card-edaa5be31ef3
 ---
+
 You can **miss a train** and **miss a friend**. Dutch uses one word for both, too: *missen*. If you put only “missen — to miss” on a card, you may remember the translation without knowing which situation to use it in.
 
 Let’s look at *missen* in **Dilum Nederlands**, our learner’s dictionary. The entry has five meanings. We’ll take two of them and make a few practice questions.
@@ -33,8 +34,8 @@ The dictionary explains the first meaning like this:
 
 In other words, you don’t attend or experience something, or you’re too late to catch a bus, train or other transport. Here are two examples from the entry:
 
-- **Door de vertraging miste ze het begin van de film.** Because of the delay, she missed the beginning of the film.
-- **Ik wil de laatste trein niet missen.** I don’t want to miss the last train.
+* **Door de vertraging miste ze het begin van de film.** Because of the delay, she missed the beginning of the film.
+* **Ik wil de laatste trein niet missen.** I don’t want to miss the last train.
 
 Now compare these notes:
 
@@ -54,7 +55,7 @@ To check your understanding, you could ask:
 
 To practise recalling the Dutch word, try a gap:
 
-> **Question:** Fill in the verb meaning “to miss the train”: Ik wil de laatste trein niet ___.
+> **Question:** Fill in the verb meaning “to miss the train”: Ik wil de laatste trein niet \_\_\_.
 >
 > **Answer:** missen.
 
