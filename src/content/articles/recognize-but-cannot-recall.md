@@ -10,6 +10,7 @@ category: learning
 lang: ru
 products:
 - 2000nl
+translationGroup: recognize-but-cannot-recall
 draft: false
 ---
 
