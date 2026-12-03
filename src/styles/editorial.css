@@ -291,7 +291,8 @@ body:has(.preview-banner) .header-space { height:154px; }
 .company-details h2{font:400 31px/1.35 var(--serif);letter-spacing:-.025em;margin:0 0 22px;}
 @media(max-width:600px){.footer-contact-row{align-items:flex-start;flex-direction:column;gap:8px;}.footer-bottom nav{gap:10px 20px;}}
 /* One current-language control; only existing page variants appear in its list. */
-.language-switch{position:relative;flex-shrink:0;font:400 13px/1.5 var(--sans);color:var(--muted);}
+.language-switch{position:relative;flex:0 0 58px;width:58px;font:400 13px/1.5 var(--sans);color:var(--muted);}
+.language-switch-empty{height:44px;visibility:hidden;}
 .language-switch>summary{display:flex;align-items:center;gap:7px;list-style:none;cursor:pointer;padding:10px 0;}
 .language-switch>summary::-webkit-details-marker{display:none;}
 .language-switch svg{display:block;width:15px;height:15px;stroke-width:1.5;}

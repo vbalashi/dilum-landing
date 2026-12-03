@@ -7,8 +7,8 @@ import chevron from 'lucide-static/icons/chevron-down.svg?raw';
 const {pageId,locale,articleVariants}=Astro.props as {pageId?:PageId;locale:Locale;articleVariants?:[Locale,string][]};
 const variants=articleVariants ?? pageAlternates(pageId);
 ---
-{variants.length>1&&<details class="language-switch" data-language-switch>
+{variants.length>1?<details class="language-switch" data-language-switch>
 <summary title={locales[locale].label} aria-label={`${ui[locale].language}: ${locales[locale].label}`}><span class="language-globe" set:html={globe}/><span>{locales[locale].short}</span><span class="language-chevron" set:html={chevron}/></summary>
 <ul class="language-options">{variants.map(([code,path])=><li><a href={path} lang={code} hreflang={code} data-language-link={code} aria-label={locales[code].label} title={locales[code].label} aria-current={code===locale?'page':undefined} data-astro-reload><span>{locales[code].short}</span></a></li>)}</ul>
-</details>}
+</details>:<span class="language-switch language-switch-empty" aria-hidden="true"></span>}
 <script>import '../scripts/language-switch';</script>
