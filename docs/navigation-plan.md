@@ -35,6 +35,18 @@ Prepared block contract: docs/editorial-blocks.md. Actual specimen/article image
 are follow-up work. Preview review remains pending; do not retire this checkout
 or merge solely to clean it up.
 
+## Language-switch alignment — 3 December 2026
+
+Work reference: owner request in Codex chat. On translated Products, the EN
+switcher appeared in the masthead and moved the navigation row about 92px.
+Reserve the same 58px masthead slot on pages without language variants so
+Products, Journal, People and Contact keep a fixed position across routes.
+Keep the empty slot hidden from assistive technology and non-interactive.
+
+Checkpoint: isolated worktree `codex/nav-language-slot-20261203` from
+`origin/main` at `6c7b98b`. Scope is the shared language-switch component and
+masthead styling; no page content or publication state changes.
+
 ## Homepage direction — owner accepted a trial, 18 October
 
 The owner found the homepage too small and dense, repeating all section indexes.
