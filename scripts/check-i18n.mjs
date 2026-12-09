@@ -41,11 +41,11 @@ for(const [locale,config]of Object.entries(localeRegistry)){
   const self=product==='2000nl'?(locale==='en'?'https://2000nl.app/':`https://2000nl.app${config.prefix}/2000nl/`):new URL(`https://dilum.io${config.prefix}/${product}/`).href;
   assert.ok(html.includes(`rel="canonical" href="${self}"`),`${path}: canonical`);
   if(product==='2000nl'){
-   assert.match(html, /class="nl-button" href="https:\/\/2000\.dilum\.io\/"/, `${path}: direct app link`);
-   assert.match(html, /id="waitlist"[^>]*>\s*<a class="nl-button" href="https:\/\/2000\.dilum\.io\/"/, `${path}: old waitlist links reach the app button`);
+   assert.match(html, /class="nl-button" href="https:\/\/app\.2000nl\.app\/"/, `${path}: direct app link`);
+   assert.match(html, /id="waitlist"[^>]*>\s*<a class="nl-button" href="https:\/\/app\.2000nl\.app\/"/, `${path}: old waitlist links reach the app button`);
    assert.doesNotMatch(html, /<form\b|data-waitlist|name="earlyTester"/, `${path}: waitlist intake removed`);
    assert.match(html, /data-domains="dilum\.io,2000nl\.app"/, `${path}: tracker restricted to production landing hosts`);
-   const appEvents=[...html.matchAll(/<a class="nl-button" href="https:\/\/2000\.dilum\.io\/" data-umami-event="open_app" data-umami-event-placement="([^"]+)" data-umami-event-locale="([^"]+)"/g)];
+   const appEvents=[...html.matchAll(/<a class="nl-button" href="https:\/\/app\.2000nl\.app\/" data-umami-event="open_app" data-umami-event-placement="([^"]+)" data-umami-event-locale="([^"]+)"/g)];
    assert.deepEqual(appEvents.map(([,placement,language])=>[placement,language]),[['hero',locale],['bottom',locale]],`${path}: both app links record their placement and locale`);
   }
   const catalogUrl=`${config.prefix}/products/`;

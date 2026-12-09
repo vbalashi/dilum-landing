@@ -1,3 +1,4 @@
+import {publicUrl} from '../lib/public-url';
 import {type Locale,defaultLocale,localeCodes,localizedPath} from './locales';
 export const productIds=['2000nl','audiofilms','pontix'] as const;
 export type ProductId=typeof productIds[number];
@@ -15,3 +16,8 @@ export const productPath=(product:ProductId,locale:Locale)=>translatedPages[`pro
 export const localizedPagePaths=()=>[...new Set(Object.values(translatedPages).flatMap(variants=>Object.values(variants)))];
 
 export const productsPath=(locale:Locale)=>translatedPages['page.products'][locale]!;
+
+export function productLink(product:ProductId, locale:Locale) {
+  const path = productPath(product,locale);
+  return product === '2000nl' ? publicUrl(path,undefined) : path;
+}

@@ -35,6 +35,11 @@ for(const file of html){const text=readFileSync(file,'utf8');assert.match(text,/
  for(const mode of ['system','light','dark']) assert.ok(text.includes(`data-theme-icon="${mode}"`),`${file}: ${mode} icon`);
  assert.ok(text.includes('id="contact"'),`${file}: common contact footer`);
  assert.ok(!text.includes('fonts.googleapis.com'),`${file}: fonts are hosted locally`);
+ for(const [,href] of text.matchAll(/<a\b[^>]*?\shref="([^"]+)"/g)){
+  const destination=new URL(href,url);
+  assert.notEqual(destination.hostname,'2000.dilum.io',`${file}: legacy app link ${href}`);
+  if(destination.hostname==='dilum.io') assert.doesNotMatch(destination.pathname,/^\/(?:[a-z]{2}\/)?(?:products\/)?2000nl\/?$/,`${file}: legacy landing link ${href}`);
+ }
  if(preview) assert.match(text,/name="robots" content="noindex,nofollow"/,file);
  for(const m of text.matchAll(/href="(\/[^"]*)"/g)){const path=m[1].split(/[?#]/)[0];const target=join('dist',path);assert.ok(existsSync(target)||existsSync(join(target,'index.html')),`${file}: broken ${path}`);}
  for(const m of text.matchAll(/<script type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g)) JSON.parse(m[1]);

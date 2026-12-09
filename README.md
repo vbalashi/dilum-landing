@@ -94,3 +94,8 @@ Both production hosts use the existing Dilum Umami website. Filter by
 event records clicks on the two landing links. Its `placement` identifies the
 hero or bottom link and `locale` identifies the language of the landing page.
 Application signups and other activity inside the app are measured separately.
+
+Previous studio landing addresses redirect permanently to the matching
+2000nl.app locale in production. Preview builds keep their local landing pages
+for review. Published article links to the old landing resolve to the product
+domain during rendering, including articles imported again from Ghost.

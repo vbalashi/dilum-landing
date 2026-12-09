@@ -8,7 +8,7 @@ export const productPages = {
    ['Choose your practice','Work with words, translations, and expressions through different exercises based on the same dictionary material.'],
    ['Return to what needs practice','Spaced repetition helps organise review, while your learning progress stays with your account.'],
   ],
-  access:'2000nl is open to everyone at https://2000.dilum.io/.',
+  access:'2000nl is open to everyone at https://app.2000nl.app/.',
  },
  audiofilms:{
   headline:'Make a phrase worth repeating.',

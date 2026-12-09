@@ -1,7 +1,7 @@
 ---
 import {productCopy} from '../i18n/products';
 import {ui} from '../i18n/ui';
-import {productPath,productsPath} from '../i18n/pages';
+import {productLink,productsPath} from '../i18n/pages';
 import type {Locale} from '../i18n/locales';
 const {locale='en'}=Astro.props as {locale?:Locale};
 const copy=productCopy['audiofilms'][locale];
@@ -31,7 +31,7 @@ const [dictionaryLabelBefore,dictionaryLabelAfter]=copy.dictionaryEyebrow.split(
   <figure class="af-ribbon-shot"><img src="/images/audiofilms/phrase-ribbon.jpg" width="1002" height="208" loading="lazy" alt={copy.ribbonAlt}/></figure>
  </section>
  <section class="nl-feature af-dictionary-feature">
-  <div class="nl-feature-copy"><p class="eyebrow">{dictionaryLabelBefore}<bdi dir="ltr" class="inline-wordmark">2000nl</bdi>{dictionaryLabelAfter}</p><h2>{copy.dictionaryTitleFirst}<br/>{copy.dictionaryTitleSecond}</h2><p>{copy.dictionaryFirst}<a href={productPath('2000nl',locale)}><bdi dir="ltr">2000nl</bdi></a>{copy.dictionaryLast}</p><p>{copy.dictionaryMore}</p><a class="nl-secondary" href={productPath('2000nl',locale)}>{copy.dictionaryLink}</a></div>
+  <div class="nl-feature-copy"><p class="eyebrow">{dictionaryLabelBefore}<bdi dir="ltr" class="inline-wordmark">2000nl</bdi>{dictionaryLabelAfter}</p><h2>{copy.dictionaryTitleFirst}<br/>{copy.dictionaryTitleSecond}</h2><p>{copy.dictionaryFirst}<a href={productLink('2000nl',locale)}><bdi dir="ltr">2000nl</bdi></a>{copy.dictionaryLast}</p><p>{copy.dictionaryMore}</p><a class="nl-secondary" href={productLink('2000nl',locale)}>{copy.dictionaryLink}</a></div>
   <figure class="af-dictionary-shot"><img src="/images/audiofilms/dictionary-lookup.jpg" width="435" height="285" loading="lazy" alt={copy.dictionaryAlt}/></figure>
  </section>
  <section class="af-status"><p class="eyebrow">{copy.statusEyebrow}</p><h2>{copy.statusTitleFirst}<br/>{copy.statusTitleSecond}</h2><p>{copy.statusBody}</p><p>{copy.statusMore}<a href="mailto:contact@dilum.io?subject=AudioFilms%20early%20testing">{copy.statusContact}</a></p></section>

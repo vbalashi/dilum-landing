@@ -1,4 +1,6 @@
 ---
+import ArticleBody from '../../components/ArticleBody.astro';
+import {productLink} from '../../i18n/pages';
 import {render} from 'astro:content';
 import Editorial from '../../layouts/Editorial.astro';
 import {visibleArticles,authors,topics,dateLabel,articleAlternates,articleTopics} from '../../lib/content';
@@ -11,6 +13,6 @@ const structured={'@context':'https://schema.org','@type':'BlogPosting',headline
 ---
 <Editorial title={a.title} description={a.description} lang={a.lang} noindex={a.draft} structured={a.draft?undefined:structured} article articleAlternates={alternates.length?alternates:undefined}>
 <header class="article-head"><nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/blog/">Journal</a><span aria-hidden="true">/</span><a href={`/blog/topics/${topic.slug}/`}>{topic.name}</a></nav><p class="eyebrow story-topics">{assignedTopics.map(topic=><a href={`/blog/topics/${topic.slug}/`}>{topic.name}</a>)}</p>{a.draft&&<p class="draft-label">Редакционный черновик · текст ещё обсуждается</p>}<h1>{a.title}</h1><p class="dek">{a.description}</p><div class="byline">{author ? <a href={`/authors/${author.slug}/`}>{author.name}</a> : (a.lang==='ru'?'Автор не назначен':'Author not assigned')} · {dateLabel(a.date,a.lang)} · {Math.max(1,Math.ceil((entry.body?.split(/\s+/).length||0)/180))} min read</div></header>
-<article class="reading"><Content/></article>
-<aside class="article-end">{a.products.length>0&&<p>Related products: {a.products.map(p=><a href={`/${p}/`}>{p==='2000nl'?'2000nl':p==='audiofilms'?'AudioFilms':'Pontix'} </a>)}</p>}{a.crossposts.length>0&&<p>Also published on: {a.crossposts.map(c=><a href={c.url} rel="noopener">{c.platform} </a>)}</p>}<a href="/blog/">← All articles</a></aside>
+<ArticleBody locale={a.lang}><Content/></ArticleBody>
+<aside class="article-end">{a.products.length>0&&<p>Related products: {a.products.map(p=><a href={productLink(p,a.lang)}>{p==='2000nl'?'2000nl':p==='audiofilms'?'AudioFilms':'Pontix'} </a>)}</p>}{a.crossposts.length>0&&<p>Also published on: {a.crossposts.map(c=><a href={c.url} rel="noopener">{c.platform} </a>)}</p>}<a href="/blog/">← All articles</a></aside>
 </Editorial>
