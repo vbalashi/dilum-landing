@@ -24,10 +24,12 @@ for(const file of html){const text=readFileSync(file,'utf8');assert.match(text,/
  assert.equal(canonical.length,1,`${file}: exactly one canonical`);
  const url=canonical[0].match(/href="([^"]+)"/)[1];
  const expected=file==='dist/404.html'?'https://dilum.io/404/':'https://dilum.io/'+file.slice(5).replace(/index\.html$/,'');
- assert.equal(url,expected,`${file}: canonical matches final route`);
+ const route=new URL(expected).pathname;
+ const productUrl=route==='/2000nl/'?'https://2000nl.app/':/^\/[a-z]{2}\/2000nl\/$/.test(route)?'https://2000nl.app'+route:expected;
+ assert.equal(url,productUrl,`${file}: canonical matches final route`);
  assert.match(text,/<meta name="description" content="[^"]+"/,`${file}: description`);
  assert.ok(text.includes(`property="og:url" content="${url}"`),`${file}: social URL matches canonical`);
- if(!text.includes('name="robots" content="noindex,nofollow"')) indexable.add(url);
+ if(new URL(url).hostname==='dilum.io'&&!text.includes('name="robots" content="noindex,nofollow"')) indexable.add(url);
  assert.ok(!/<select\b/i.test(text),`${file}: no theme dropdown`);
  assert.equal((text.match(/data-theme-cycle/g)||[]).length,1,`${file}: one cycling theme button`);
  for(const mode of ['system','light','dark']) assert.ok(text.includes(`data-theme-icon="${mode}"`),`${file}: ${mode} icon`);

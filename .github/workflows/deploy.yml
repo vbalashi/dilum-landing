@@ -34,6 +34,9 @@ jobs:
         env:
           SITE_PREVIEW: ${{ github.ref != 'refs/heads/main' }}
           INCLUDE_DRAFTS: 'false'
+      - run: npm run package:2000nl
+        env:
+          SITE_PREVIEW: ${{ github.ref != 'refs/heads/main' }}
       - uses: cloudflare/wrangler-action@v3
         if: github.event_name == 'push'
         with:

@@ -15,11 +15,11 @@ for(const path of pages){
  assert.equal(new Set(variants.map(([lang])=>lang)).size,variants.length,`${path}: no duplicate language alternates`);
  assert.ok(variants.some(([lang])=>lang==='x-default'),`${path}: default language route`);
  for(const [lang,url] of variants){
-   const target=join('dist',new URL(url).pathname,'index.html');assert.ok(existsSync(target),`${path}: real alternate route ${url}`);
+   const target=join('dist',url==='https://2000nl.app/'?'/2000nl/':new URL(url).pathname,'index.html');assert.ok(existsSync(target),`${path}: real alternate route ${url}`);
    const peer=readFileSync(target,'utf8');
    assert.deepEqual(alternates(peer),variants,`${path}: reciprocal complete alternate set on ${url}`);
    if(lang!=='x-default')assert.ok(peer.includes(`<html lang="${lang}"`),`${url}: html language matches alternate`);
-   if(process.env.SITE_PREVIEW!=='true')assert.ok(sitemap.includes(`<loc>${url}</loc>`),`${url}: included in sitemap`);
+   if(process.env.SITE_PREVIEW!=='true')assert.equal(sitemap.includes(`<loc>${url}</loc>`),new URL(url).hostname==='dilum.io',`${url}: studio sitemap contains only studio URLs`);
  }
 }
 const localeRegistry=JSON.parse(readFileSync('src/i18n/locales.json','utf8'));
@@ -38,7 +38,7 @@ for(const [locale,config]of Object.entries(localeRegistry)){
   const html=readFileSync(path,'utf8');
   assert.ok(html.includes(htmlLanguage),`${path}: page language and direction`);
   assert.ok(html.includes('data-language-switch'),`${path}: language selector`);
-  const self=new URL(`https://dilum.io${config.prefix}/${product}/`).href;
+  const self=product==='2000nl'?(locale==='en'?'https://2000nl.app/':`https://2000nl.app${config.prefix}/2000nl/`):new URL(`https://dilum.io${config.prefix}/${product}/`).href;
   assert.ok(html.includes(`rel="canonical" href="${self}"`),`${path}: canonical`);
   if(product==='2000nl'){
    assert.match(html, /class="nl-button" href="https:\/\/2000\.dilum\.io\/"/, `${path}: direct app link`);
@@ -47,7 +47,9 @@ for(const [locale,config]of Object.entries(localeRegistry)){
   }
   const catalogUrl=`${config.prefix}/products/`;
   assert.ok(html.includes(`href="${catalogUrl}"`),`${path}: localized catalog breadcrumb/menu`);
-  assert.ok(catalog.includes(`href="${config.prefix}/${product}/"`),`${catalogPath}: localized ${product} link`);
+  const catalogLink=product==='2000nl'?self:`${config.prefix}/${product}/`;
+  assert.ok(catalog.includes(`href="${catalogLink}"`),`${catalogPath}: localized ${product} link`);
+  if(product==='2000nl') assert.equal(catalog.split(`href="${catalogLink}"`).length-1,2,`${catalogPath}: both product links use the canonical host`);
   if(locale!=='en'){
    assert.ok(!html.includes('href="/products/"'),`${path}: no English catalog links`);
    assert.ok(!catalog.includes(`href="/${product}/"`),`${catalogPath}: no English product links`);

@@ -1,4 +1,5 @@
 ---
+import {publicUrl} from '../lib/public-url';
 import LanguageSwitch from '../components/LanguageSwitch.astro';
 import {isLocale,localeDirection} from '../i18n/locales';
 import {ui} from '../i18n/ui';
@@ -17,7 +18,7 @@ const text=ui[locale];
 const alternatives=articleAlternates ?? pageAlternates(translationKey as PageId|undefined);
 const defaultPath=articleAlternates?.find(([code]:[string,string])=>code==='en')?.[1] ?? (articleAlternates?.length ? articleAlternates[0][1] : translationKey?defaultPagePath(translationKey):undefined);
 const externalLanguage=locale==='en'?'':' (EN)';
-const canonical = new URL(Astro.url.pathname, Astro.site).href;
+const canonical = publicUrl(Astro.url.pathname, Astro.site);
 const schema = structured ?? { '@context':'https://schema.org', '@type':'Organization', name:'Dilum Labs', url:'https://dilum.io/' };
 const path = Astro.url.pathname;
 const navigation = [
@@ -34,8 +35,8 @@ const themes = [{id:'system',icon:monitor},{id:'light',icon:sun},{id:'dark',icon
 <meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>{title} · Dilum Labs</title><meta name="description" content={description}/>
 <link rel="canonical" href={canonical}/>
-{alternatives.map(([code,url])=><link rel="alternate" hreflang={code} href={new URL(url,Astro.site).href}/>)}
-{defaultPath&&<link rel="alternate" hreflang="x-default" href={new URL(defaultPath,Astro.site).href}/>}<meta property="og:title" content={title}/><meta property="og:description" content={description}/><meta property="og:url" content={canonical}/><meta property="og:type" content={article?'article':'website'}/>
+{alternatives.map(([code,url])=><link rel="alternate" hreflang={code} href={publicUrl(url,Astro.site)}/>)}
+{defaultPath&&<link rel="alternate" hreflang="x-default" href={publicUrl(defaultPath,Astro.site)}/>}<meta property="og:title" content={title}/><meta property="og:description" content={description}/><meta property="og:url" content={canonical}/><meta property="og:type" content={article?'article':'website'}/>
 <meta property="og:site_name" content="Dilum Labs"/>
 {(preview || noindex) && <meta name="robots" content="noindex,nofollow"/>}
 <link rel="alternate" type="application/rss+xml" title="Dilum Journal" href="/rss.xml"/>

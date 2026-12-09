@@ -63,3 +63,28 @@ The interactive design preview pairs this Astro dev server with the 2000NL
 dev route at `http://127.0.0.1:3100/dev/checkout-preview`. It simulates the
 same-tab trip to the website and back. The preview uses fixture prices and
 never loads Paddle. The interactive return is enabled only in Astro dev.
+
+## 2000nl public landing
+
+The same studio build supplies a separate static bundle for the
+`2000nl-app-landing` Cloudflare Pages project. Build and validate from the
+reviewed revision, then package the branded bundle:
+
+```sh
+SITE_PREVIEW=false INCLUDE_DRAFTS=false npm run build
+SITE_PREVIEW=false INCLUDE_DRAFTS=false npm run check:content
+SITE_PREVIEW=false npm run package:2000nl
+```
+
+The bundle is written to `.pages-assets/2000nl-app-landing`. Release it from
+inside that directory with the existing Cloudflare account credentials:
+
+```sh
+cd .pages-assets/2000nl-app-landing
+wrangler pages deploy . --project-name=2000nl-app-landing --branch=main
+```
+
+The studio workflow deploys `dilum-landing` and verifies the branded bundle.
+The separate Pages upload serves `2000nl.app/` and localized product routes
+with their own sitemap. On release, check the English and localized pages,
+the `/2000nl/` redirect, and `/robots.txt` and `/sitemap.xml` on both hosts.
