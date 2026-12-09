@@ -89,8 +89,8 @@ The separate Pages upload serves `2000nl.app/` and localized product routes
 with their own sitemap. On release, check the English and localized pages,
 the `/2000nl/` redirect, and `/robots.txt` and `/sitemap.xml` on both hosts.
 
-Both production hosts use the existing Dilum Umami website. Filter by
-`Hostname = 2000nl.app` to see the branded landing on its own. The `open_app`
-event records clicks on the two landing links. Its `placement` identifies the
-hero or bottom link and `locale` identifies the language of the landing page.
-Application signups and other activity inside the app are measured separately.
+The studio and the branded landing share the existing Dilum Umami website
+on the current plan. The tracker allows `dilum.io` and `2000nl.app`. Filter by
+`Hostname = 2000nl.app` to report on the branded landing. The `open_app`
+event records clicks on its app links, with `placement` for the hero or bottom
+link and `locale` for the language of the page.
