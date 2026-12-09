@@ -5,6 +5,7 @@
   "scripts": {
     "dev": "astro dev --host 127.0.0.1",
     "build": "astro build",
+    "package:2000nl": "node scripts/package-2000nl.mjs",
     "preview": "astro preview --host 127.0.0.1",
     "check:content": "node scripts/check-content.mjs && node scripts/check-i18n.mjs",
     "test:waitlist": "node --test tests/waitlist.test.mjs",
