@@ -15,7 +15,7 @@ for(const path of pages){
  assert.equal(new Set(variants.map(([lang])=>lang)).size,variants.length,`${path}: no duplicate language alternates`);
  assert.ok(variants.some(([lang])=>lang==='x-default'),`${path}: default language route`);
  for(const [lang,url] of variants){
-   const target=join('dist',new URL(url).pathname,'index.html');assert.ok(existsSync(target),`${path}: real alternate route ${url}`);
+   const target=join('dist',url==='https://2000nl.app/'?'/2000nl/':new URL(url).pathname,'index.html');assert.ok(existsSync(target),`${path}: real alternate route ${url}`);
    const peer=readFileSync(target,'utf8');
    assert.deepEqual(alternates(peer),variants,`${path}: reciprocal complete alternate set on ${url}`);
    if(lang!=='x-default')assert.ok(peer.includes(`<html lang="${lang}"`),`${url}: html language matches alternate`);
@@ -38,7 +38,7 @@ for(const [locale,config]of Object.entries(localeRegistry)){
   const html=readFileSync(path,'utf8');
   assert.ok(html.includes(htmlLanguage),`${path}: page language and direction`);
   assert.ok(html.includes('data-language-switch'),`${path}: language selector`);
-  const self=new URL(`https://dilum.io${config.prefix}/${product}/`).href;
+  const self=product==='2000nl'?(locale==='en'?'https://2000nl.app/':`https://2000nl.app${config.prefix}/2000nl/`):new URL(`https://dilum.io${config.prefix}/${product}/`).href;
   assert.ok(html.includes(`rel="canonical" href="${self}"`),`${path}: canonical`);
   if(product==='2000nl'){
    assert.match(html, /class="nl-button" href="https:\/\/2000\.dilum\.io\/"/, `${path}: direct app link`);
