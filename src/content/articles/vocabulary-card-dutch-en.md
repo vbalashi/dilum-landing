@@ -4,7 +4,7 @@ slug: vocabulary-card-dutch-en
 description: Explore the Dutch word missen and turn a dictionary meaning and example
   into a useful vocabulary card.
 date: '2026-11-16T00:00:00+00:00'
-updated: '2026-12-02T12:27:01+00:00'
+updated: '2026-12-09T12:34:34+00:00'
 author: nikolai-khrustalev
 category: learning
 lang: en
@@ -90,4 +90,4 @@ We’re building **2000nl** so you can choose ready-made cards from a learner’
 ![The Dutch word missen on a mobile card in 2000nl, with a definition and examples from Dilum Nederlands](/images/vocabulary-card-dilum-mobile.png)
 ![The Dutch word missen on a mobile card in 2000nl, with a definition and examples from Dilum Nederlands](/images/vocabulary-card-dilum-mobile-dark.png)
 
-Access is currently by invitation. [Join the 2000nl waiting list](https://dilum.io/2000nl/#waitlist) for news about access.
+2000nl is open to everyone. [Explore the dictionary and practise your words in 2000nl](https://2000nl.app/).
