@@ -29,7 +29,7 @@ const additions = locale === 'en' ? {
   <p class="eyebrow">{copy.status}</p>
   <h1>{copy.heroFirst}<br/><em>{copy.heroSecond}</em></h1>
   <p class="nl-lead">{copy.lead}</p>
-  <div class="nl-actions"><a class="nl-button" href={appUrl}>{copy.openApp} <span aria-hidden="true">↗</span></a><a class="nl-secondary" href="#inside" data-explore-scroll>{copy.explore}<span aria-hidden="true">↓</span></a></div>
+  <div class="nl-actions"><a class="nl-button" href={appUrl} data-umami-event="open_app" data-umami-event-placement="hero" data-umami-event-locale={locale}>{copy.openApp} <span aria-hidden="true">↗</span></a><a class="nl-secondary" href="#inside" data-explore-scroll>{copy.explore}<span aria-hidden="true">↓</span></a></div>
   <p class="nl-access">{copy.access}</p>
  </header>
  <figure class="nl-showcase" id="inside">
@@ -63,7 +63,7 @@ const additions = locale === 'en' ? {
  <section class="nl-connected-product"><div><p class="eyebrow">{copy.audiofilmsStatus}</p><h2>{copy.audiofilmsTitleFirst}<br/>{copy.audiofilmsTitleSecond}</h2><p>{copy.audiofilmsBody}</p><a class="nl-secondary" href={productPath('audiofilms',locale)}>{copy.audiofilmsLink}</a></div><figure><a href={productPath('audiofilms',locale)} aria-label={copy.audiofilmsLabel}><img src="/images/audiofilms/youtube-workspace.jpg" width="1590" height="825" loading="lazy" alt={copy.audiofilmsAlt}/></a></figure></section>
  <p class="nl-access">{copy.pontixIntro}<a href={productPath('pontix',locale)}><bdi dir="ltr">Pontix</bdi></a>{copy.pontixBody}</p>
  <div class="nl-final-action" id="waitlist">
-  <a class="nl-button" href={appUrl}>{copy.openApp} <span aria-hidden="true">↗</span></a>
+  <a class="nl-button" href={appUrl} data-umami-event="open_app" data-umami-event-placement="bottom" data-umami-event-locale={locale}>{copy.openApp} <span aria-hidden="true">↗</span></a>
  </div>
  <section class="nl-faq" aria-label={copy.faqLabel}>
   <details><summary>{copy.faqAccessTitle}</summary><p>{copy.access}</p></details>

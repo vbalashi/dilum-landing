@@ -44,6 +44,9 @@ for(const [locale,config]of Object.entries(localeRegistry)){
    assert.match(html, /class="nl-button" href="https:\/\/2000\.dilum\.io\/"/, `${path}: direct app link`);
    assert.match(html, /id="waitlist"[^>]*>\s*<a class="nl-button" href="https:\/\/2000\.dilum\.io\/"/, `${path}: old waitlist links reach the app button`);
    assert.doesNotMatch(html, /<form\b|data-waitlist|name="earlyTester"/, `${path}: waitlist intake removed`);
+   assert.match(html, /data-domains="dilum\.io,2000nl\.app"/, `${path}: tracker restricted to production landing hosts`);
+   const appEvents=[...html.matchAll(/<a class="nl-button" href="https:\/\/2000\.dilum\.io\/" data-umami-event="open_app" data-umami-event-placement="([^"]+)" data-umami-event-locale="([^"]+)"/g)];
+   assert.deepEqual(appEvents.map(([,placement,language])=>[placement,language]),[['hero',locale],['bottom',locale]],`${path}: both app links record their placement and locale`);
   }
   const catalogUrl=`${config.prefix}/products/`;
   assert.ok(html.includes(`href="${catalogUrl}"`),`${path}: localized catalog breadcrumb/menu`);
