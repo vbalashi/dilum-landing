@@ -37,7 +37,9 @@ for(const file of html){const text=readFileSync(file,'utf8');assert.match(text,/
  assert.ok(!text.includes('fonts.googleapis.com'),`${file}: fonts are hosted locally`);
  for(const [,href] of text.matchAll(/<a\b[^>]*?\shref="([^"]+)"/g)){
   const destination=new URL(href,url);
-  assert.notEqual(destination.hostname,'2000.dilum.io',`${file}: legacy app link ${href}`);
+  // The live payment return is an existing checkout contract.
+  const billingReturn=file==='dist/checkout/index.html' && destination.href==='https://2000.dilum.io/billing/return';
+  if(!billingReturn) assert.notEqual(destination.hostname,'2000.dilum.io',`${file}: legacy app link ${href}`);
   if(destination.hostname==='dilum.io') assert.doesNotMatch(destination.pathname,/^\/(?:[a-z]{2}\/)?(?:products\/)?2000nl\/?$/,`${file}: legacy landing link ${href}`);
  }
  if(preview) assert.match(text,/name="robots" content="noindex,nofollow"/,file);
