@@ -1,0 +1,15 @@
+---
+import {productLink} from '../i18n/pages';
+import {isLocale,type Locale} from '../i18n/locales';
+
+const {locale} = Astro.props as {locale:Locale};
+// Previously published articles can be re-exported from Ghost with legacy links.
+const html = (await Astro.slots.render('default')).replace(
+  /(<a\b[^>]*?\shref=")(?:https?:\/\/(?:www\.)?dilum\.io)?\/(?:(\w{2})\/)?2000nl\/?(?=["?#])/gi,
+  (match, prefix, language) => {
+    if (language && !isLocale(language)) return match;
+    return prefix + productLink('2000nl',language || locale);
+  },
+);
+---
+<article class="reading" set:html={html}/>

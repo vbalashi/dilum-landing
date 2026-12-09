@@ -22,7 +22,7 @@ function brandedHtml(page) {
     if ((path !== '/' && routes.has(path)) ||
         assets.some(asset => path === `/${asset}` || path.startsWith(`/${asset}/`))) return attribute;
     return attribute.replace(url, studio + url);
-  }).replaceAll('href="https://2000.dilum.io/"', 'href="https://app.2000nl.app/"');
+  });
 }
 
 assert.ok(pages.length > 1, 'Expected localized product pages in dist');

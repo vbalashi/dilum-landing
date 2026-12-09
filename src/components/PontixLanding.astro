@@ -1,7 +1,7 @@
 ---
 import {productCopy} from '../i18n/products';
 import {ui} from '../i18n/ui';
-import {productPath,productsPath} from '../i18n/pages';
+import {productLink,productsPath} from '../i18n/pages';
 import type {Locale} from '../i18n/locales';
 const {locale='en'}=Astro.props as {locale?:Locale};
 const copy=productCopy['pontix'][locale];
@@ -13,7 +13,7 @@ const copy=productCopy['pontix'][locale];
   <p class="eyebrow">{copy.status}</p>
   <h1>{copy.heroFirst}<br/><em>{copy.heroSecond}</em></h1>
   <p class="nl-lead">{copy.lead}</p>
-  <div class="nl-actions"><a class="nl-button" href="mailto:contact@dilum.io?subject=Pontix">{copy.ask}<span aria-hidden="true">↗</span></a><a class="nl-secondary" href={productPath('2000nl',locale)}>{copy.explore}</a></div>
+  <div class="nl-actions"><a class="nl-button" href="mailto:contact@dilum.io?subject=Pontix">{copy.ask}<span aria-hidden="true">↗</span></a><a class="nl-secondary" href={productLink('2000nl',locale)}>{copy.explore}</a></div>
   <p class="nl-access">{copy.access}</p>
  </header>
  <section class="nl-steps" aria-label={copy.stepsLabel}>
@@ -21,5 +21,5 @@ const copy=productCopy['pontix'][locale];
   <div><p class="eyebrow">{copy.understandStep}</p><h2>{copy.understandTitle}</h2><p>{copy.understandBody}</p></div>
   <div><p class="eyebrow">{copy.connectStep}</p><h2>{copy.connectTitle}</h2><p>{copy.connectBody}</p></div>
  </section>
- <section class="af-status"><p class="eyebrow">{copy.connectedEyebrow}</p><h2>{copy.connectedTitleFirst}<br/>{copy.connectedTitleSecond}</h2><p>{copy.connectedFirst}<a href={productPath('audiofilms',locale)}><bdi dir="ltr">AudioFilms</bdi></a>{copy.connectedMiddle}<a href={productPath('2000nl',locale)}><bdi dir="ltr">2000nl</bdi></a>.</p><p>{copy.connectedLast}<a href="/blog/">{copy.journal}</a>.</p></section>
+ <section class="af-status"><p class="eyebrow">{copy.connectedEyebrow}</p><h2>{copy.connectedTitleFirst}<br/>{copy.connectedTitleSecond}</h2><p>{copy.connectedFirst}<a href={productLink('audiofilms',locale)}><bdi dir="ltr">AudioFilms</bdi></a>{copy.connectedMiddle}<a href={productLink('2000nl',locale)}><bdi dir="ltr">2000nl</bdi></a>.</p><p>{copy.connectedLast}<a href="/blog/">{copy.journal}</a>.</p></section>
 </div>
