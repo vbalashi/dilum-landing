@@ -4,7 +4,7 @@ slug: vocabulary-card-dutch
 description: 'Разбираем слово missen в словаре Dilum Nederlands: как из значения и
   примера составить понятную карточку.'
 date: '2026-11-16T00:00:00+00:00'
-updated: '2026-12-02T12:27:03+00:00'
+updated: '2026-12-09T12:34:36+00:00'
 author: nikolai-khrustalev
 category: learning
 lang: ru
@@ -85,4 +85,4 @@ draft: false
 ![Мобильная карточка missen в 2000nl: определение и примеры из словаря Dilum Nederlands](/images/vocabulary-card-dilum-mobile.png)
 ![Мобильная карточка missen в 2000nl: определение и примеры из словаря Dilum Nederlands](/images/vocabulary-card-dilum-mobile-dark.png)
 
-Сейчас доступ предоставляется по приглашению. [Запишитесь в лист ожидания 2000nl](https://dilum.io/2000nl/#waitlist), чтобы получать новости о доступе.
+2000nl открыт для всех. [Откройте словарь и потренируйтесь со своими словами в 2000nl](https://2000nl.app/ru/2000nl/).
