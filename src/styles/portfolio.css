@@ -94,3 +94,15 @@
 .portfolio details[data-expanding='false'] .expand-icon{transform:rotate(0deg);}
 @media(prefers-reduced-motion:reduce){.portfolio .expand-icon{transition:none;}}
 a.cv-button{text-decoration:none;}
+
+#product .project-image {aspect-ratio:1436/920;}
+#product .project-image img + img,
+:root[data-scheme='dark'] #product .project-image img:first-child {display:none;}
+:root[data-scheme='dark'] #product .project-image img + img {display:block;}
+#product .project-context {font-size:17px;}
+#product h2,.portfolio-writing h2 {margin-bottom:18px;}
+.portfolio-writing {scroll-margin-top:100px;padding-bottom:48px;}
+.portfolio-writing a {display:flex;align-items:center;justify-content:space-between;gap:20px;padding:20px 0;border-top:1px solid var(--line);font:400 clamp(18px,2vw,24px)/1.45 var(--serif);text-decoration:none;}
+.portfolio-writing a:hover {color:var(--accent);}
+.portfolio-writing svg {width:20px;height:20px;color:var(--accent);}
+.portfolio .experience-entry {scroll-margin-top:100px;}

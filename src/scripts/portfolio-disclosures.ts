@@ -52,3 +52,12 @@ document.addEventListener('astro:before-swap', finishPortfolioDisclosures);
 reducedMotion.addEventListener('change', finishPortfolioDisclosures);
 setupDisclosures();
 document.addEventListener('astro:page-load', setupDisclosures);
+
+// Reveal the referenced role before the browser scrolls to the fragment.
+document.addEventListener('click', event => {
+  if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+  const link = event.target instanceof Element && event.target.closest<HTMLAnchorElement>('.case-story a[href^="#role-"]');
+  if (!link) return;
+  const role = document.getElementById(link.hash.slice(1));
+  if (role instanceof HTMLDetailsElement) settle(role, true);
+}, { capture: true });
