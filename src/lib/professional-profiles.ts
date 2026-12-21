@@ -110,13 +110,13 @@ const olesia = {
  experience:[
  {
    id:'role-dilum-labs',years:'Sep 2026 — Present',company:'Dilum Labs',
-   role:'Product testing and feedback',
-   summary:'I test 2000nl, a vocabulary app, and help people learning Dutch get to know it.',
+   role:'Social Media Manager',
+   summary:'I run social media for 2000nl, a vocabulary app, and help shape the product as a learner and tester.',
    points:[
-     'I try out the app as a learner and share feedback directly with the developer.',
-     'I create short videos and social media posts that explain Dutch vocabulary and show how to practise with 2000nl.'
+     'I create short videos and posts to attract new users. I explain Dutch words and show learners how to practise them in 2000nl.',
+     'I use the app to learn Dutch, test how it works and discuss improvements directly with the developer.'
    ],
-   tools:'Product testing · User feedback · Educational content'
+   tools:'Social media management · User acquisition · Product testing'
  },
  {id:'role-rabobank',years:'Jul 2024 — May 2026',company:'Rabobank',role:'Business Analyst',summary:'Requirements and validation for investment systems during the TCS BaNCS migration programme.',points:['Validated financial reports and investigated data and business-rule discrepancies.','Tested corporate-action SWIFT messages, portfolio updates and integration with a client-facing portal.','Worked with operations and developers to clarify requirements, identify system gaps and verify fixes.'],tools:'TCS BaNCS · SQL · SWIFT · Swagger · Azure DevOps'},
  {id:'role-quarta-lead',years:'Sep 2021 — Mar 2022',company:'Quarta',role:'Team Lead',summary:'Coordinating delivery of a new web-based accounting system and connecting development with users.',points:['Defined and clarified requirements, wrote user stories and assisted with backlog prioritisation.','Coordinated team members and worked with other team leads on delivery.','Participated in test-case definition and user acceptance testing, and established a feedback loop between developers and users.'],tools:'Requirements · Team coordination · Agile stories · UAT'},
