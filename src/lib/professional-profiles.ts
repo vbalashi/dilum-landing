@@ -108,6 +108,16 @@ const olesia = {
  {number:'03',name:'Financial reporting automation',category:'Quarta · Financial software · 2010–2021',description:'Turning a recurring manual task into a reusable reporting process.',detail:'Identified an opportunity to automate a user’s recurring financial reports and guided the change from requirements through testing and training.',role:'Process analysis · Functional specification · User enablement',context:'Quarta',experience:'role-quarta-senior',task:'Understand why report preparation took significant manual effort and define a lasting improvement.',contribution:'Observed the user’s workflow, initiated an automation proposal and wrote a detailed developer specification. Clarified technical questions, tested the implementation and demonstrated it to the user.',outcome:'The automated reports remained in use and continued to improve after my departure. The user began bringing further automation requests.',tools:'Requirements analysis · Financial reporting · Acceptance testing · Training',source:'eu_quarta_sr2_01'}
  ],
  experience:[
+ {
+   id:'role-dilum-labs',years:'Sep 2026 — Present',company:'Dilum Labs',
+   role:'Product testing and feedback',
+   summary:'I test 2000nl, a vocabulary app, and help people learning Dutch get to know it.',
+   points:[
+     'I try out the app as a learner and share feedback directly with the developer.',
+     'I create short videos and social media posts that explain Dutch vocabulary and show how to practise with 2000nl.'
+   ],
+   tools:'Product testing · User feedback · Educational content'
+ },
  {id:'role-rabobank',years:'Jul 2024 — May 2026',company:'Rabobank',role:'Business Analyst',summary:'Requirements and validation for investment systems during the TCS BaNCS migration programme.',points:['Validated financial reports and investigated data and business-rule discrepancies.','Tested corporate-action SWIFT messages, portfolio updates and integration with a client-facing portal.','Worked with operations and developers to clarify requirements, identify system gaps and verify fixes.'],tools:'TCS BaNCS · SQL · SWIFT · Swagger · Azure DevOps'},
  {id:'role-quarta-lead',years:'Sep 2021 — Mar 2022',company:'Quarta',role:'Team Lead',summary:'Coordinating delivery of a new web-based accounting system and connecting development with users.',points:['Defined and clarified requirements, wrote user stories and assisted with backlog prioritisation.','Coordinated team members and worked with other team leads on delivery.','Participated in test-case definition and user acceptance testing, and established a feedback loop between developers and users.'],tools:'Requirements · Team coordination · Agile stories · UAT'},
  {id:'role-quarta-senior',years:'Jan 2010 — Sep 2021',company:'Quarta',role:'Senior Analyst',summary:'Financial reporting, user requirements and process automation for accounting software.',points:['Translated user needs into detailed technical requirements for developers.','Initiated reporting automation improvements and supported testing, demonstrations and training.','Supported users during reporting deadlines and worked on consolidated reporting across branches and head office.'],tools:'Financial reporting · Process improvement · Requirements · User support'},

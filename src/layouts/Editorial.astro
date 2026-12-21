@@ -12,7 +12,7 @@ import { preview, privatePreview } from '../lib/content';
 import sun from 'lucide-static/icons/sun.svg?raw';
 import moon from 'lucide-static/icons/moon.svg?raw';
 import monitor from 'lucide-static/icons/monitor.svg?raw';
-const { title, description, lang='en', noindex=false, structured, article=false, translationKey, articleAlternates } = Astro.props;
+const { title, description, lang='en', noindex=false, footerLinkedIn='https://www.linkedin.com/in/khrustalev/', structured, article=false, translationKey, articleAlternates } = Astro.props;
 const locale=isLocale(lang)?lang:'en';
 const text=ui[locale];
 const alternatives=articleAlternates ?? pageAlternates(translationKey as PageId|undefined);
@@ -68,7 +68,7 @@ const themes = [{id:'system',icon:monitor},{id:'light',icon:sun},{id:'dark',icon
 <main id="main"><slot/></main>
 <footer class="site-footer" id="contact">
   <div class="footer-contact-row"><p>Dilum Labs · Rotterdam</p><a class="contact-link" href="mailto:contact@dilum.io">contact@dilum.io ↗</a></div>
-  <div class="footer-bottom"><p>© 2026 Dilum Labs</p><nav aria-label={text.footer}><a href="/contact/">{text.contact}{externalLanguage}</a><a href="/contact/#company-details">{text.company}{externalLanguage}</a><a href="https://www.linkedin.com/in/khrustalev/">LinkedIn</a><a href="https://github.com/vbalashi">GitHub</a><a href="/rss.xml">RSS</a></nav></div>
+  <div class="footer-bottom"><p>© 2026 Dilum Labs</p><nav aria-label={text.footer}><a href="/contact/">{text.contact}{externalLanguage}</a><a href="/contact/#company-details">{text.company}{externalLanguage}</a><a href={footerLinkedIn}>LinkedIn</a><a href="https://github.com/vbalashi">GitHub</a><a href="/rss.xml">RSS</a></nav></div>
 </footer>
 <script>import '../scripts/navigation';</script>
 </body>
