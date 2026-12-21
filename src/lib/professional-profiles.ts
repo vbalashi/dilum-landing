@@ -12,61 +12,118 @@ const nikolaiProjects = [
   },
   {
     number:'02', name:'Agentic enterprise search', category:'Enterprise search · OpenText',
-    description:'Can the assistant find one passage in 802 sections?',
-    detail:'I built and tested a search prototype that retrieved the relevant passage near the end of a long document. I also checked what happened when a user took a document out of the search.',
-    role:'Prototype development · Retrieval and source selection tests',
+    description:'Can you trust an AI assistant to answer from the right documents?',
+    detail:'An investigator can take a document out of a search halfway through a conversation. I built a prototype to test whether the assistant would respect that change and still show where each answer came from.',
+    role:'Search architecture · Prototype development · Evaluation',
     context:'OpenText', experience:'role-opentext',
-    task:'Find a specific passage in a long file and keep answers and citations within the sources the user selected.',
-    contribution:'I adapted the ingestion workflow, investigated how the index split documents into sections and worked with a coding agent to trace matches back to the original text. I tested the chat as I changed the selection.',
-    outcome:'A vector query retrieved section 801 of 802 in a Word document. In separate tests, the assistant neither answered from excluded documents nor cited them.',
-    tools:'Apache NiFi · Vector search · OpenText Knowledge Discovery',
+    task:'Let users check an answer against the exact passage in a long document and control which sources the assistant can use.',
+    contribution:'I combined vector search with a chat interface. Working with a coding assistant, I traced search results back to the original text and made the conversation reset when the user changed the selection.',
+    outcome:'The prototype found the relevant passage deep in a long document. In separate tests, the assistant stopped using a document in both answers and citations once the user removed it.',
+    tools:'Vector retrieval · Apache NiFi · OpenText Knowledge Discovery',
   },
   {
-    number:'03', name:'Critical infrastructure networks', category:'Telecommunications · Nokia',
-    description:'Designing how an operator would manage a national LTE network.',
-    detail:'I led the network management design for Nokia’s bid in Germany. I worked with radio, core and billing teams to agree how their systems would connect and presented the architecture to the operator in Cologne.',
-    role:'Pre-sales architecture · Operations support systems (OSS)',
+    number:'03', name:'Evaluating document classification', category:'Automotive · OpenText',
+    description:'How do you measure accuracy when the first set of labels came from an AI model?',
+    detail:'An automotive company wanted to classify documents using its existing catalogue. A language model could suggest labels quickly, but two systems could agree on the same wrong answer.',
+    role:'Evaluation design · Technical direction',
+    context:'OpenText', experience:'role-opentext',
+    task:'Compare ways to assign document types using the text and metadata already available. Establish which results the customer could rely on.',
+    contribution:'I designed the comparison so each method used the same documents. We used the model’s labels for an initial assessment. I then prepared a blind review in which domain experts would classify documents without seeing the predictions.',
+    outcome:'We presented the comparison to the customer and explained what it measured. Agreement with the model was an early signal. A reliable accuracy estimate still required independent expert labels.',
+    tools:'Document classification · OCR · LLM evaluation',
+  },
+  {
+    number:'04', name:'Critical infrastructure networks', category:'Telecommunications · Nokia',
+    description:'How would an operator manage a national LTE network?',
+    detail:'For a German network operator moving to LTE, I led the design of the management layer in Nokia’s bid. The operator needed to see how equipment from several product teams would work together.',
+    role:'Solution architecture · Cross-team design',
     context:'Nokia', experience:'role-nokia',
-    task:'Plan how the operator would monitor and manage its new network as it moved from CDMA to LTE in the 450 MHz band.',
-    contribution:'I defined the interfaces and integration points for the management layer. I worked with the product teams to reconcile their designs and joined colleagues from several offices to present the proposal.',
-    outcome:'The operator received its spectrum allocation in 2021. In February 2022, after I had left Nokia, the companies announced that Nokia would supply network technology, including the management system.',
-    tools:'LTE450 · Network management · Integration architecture', source:'exp_nokia_iot_migration',
+    task:'Plan how the operator would monitor and manage the network as it moved from CDMA to LTE in the 450 MHz band.',
+    contribution:'I defined what the management system needed from the radio and core networks. I worked with those teams and the billing team to agree on interfaces, then joined colleagues in Cologne to present the integrated design.',
+    outcome:'The operator could review one proposal covering the network and its management. In 2022, after I had left Nokia, the companies announced that Nokia would supply the network technology, including the management system.',
+    tools:'LTE450 · Operations support systems · Integration architecture', source:'exp_nokia_iot_migration',
   },
   {
-    number:'04', name:'Technology landscape assessment', category:'Liberty Global · Via EPAM',
-    description:'A transition plan for the CTO.',
-    detail:'I mapped the systems at a regional subsidiary and presented the CTO with a proposed path through the bottlenecks identified in interviews.',
+    number:'05', name:'Planning a platform migration', category:'Liberty Global · Via EPAM',
+    description:'What should the CTO address before moving to a new platform?',
+    detail:'A regional telecom operator was planning a migration. I brought engineering and operations teams together to identify where the existing platform was holding them back.',
     role:'Discovery workshops · Architecture assessment',
     context:'EPAM Systems', experience:'role-epam',
-    task:'Establish how the existing systems fit together before planning a platform transition.',
-    contribution:'I led structured interviews with engineering and operations teams, facilitated workshops and translated the findings into architecture diagrams.',
-    outcome:'The CTO received the assessment and recommendations. The engagement ended at the planning stage.',
+    task:'Give the CTO a clear view of how the current systems depended on one another and which constraints mattered for the migration.',
+    contribution:'I led interviews and workshops with the teams running the platform. I mapped the architecture and used their accounts of day-to-day problems to identify bottlenecks.',
+    outcome:'I presented the CTO with a proposed transition plan, using the architecture diagrams to show which bottlenecks the changes would address. The engagement ended at the planning stage.',
     tools:'Stakeholder interviews · Architecture mapping', source:'exp_epam_architecture_assessment',
   },
   {
-    number:'05', name:'Wi-Fi performance analytics', category:'Liberty Global · Via EPAM · 2021–2023',
+    number:'06', name:'Wi-Fi performance analytics', category:'Liberty Global · Via EPAM · 2021–2023',
     description:'What can a modem tell us about Wi-Fi quality?',
-    detail:'At a Swiss subsidiary, I connected modem telemetry with network and customer data. Client teams used the resulting dashboards to explore Wi-Fi quality and network performance.',
+    detail:'A Swiss telecom operator collected data from home modems and network equipment. I connected those readings with customer records so staff could investigate Wi-Fi quality alongside network performance.',
     role:'Data discovery and dashboards · Five-person analytics team',
     context:'EPAM Systems', experience:'role-epam',
-    task:'Identify which questions the operator could answer with the data it already collected.',
-    contribution:'I explored the available datasets, discussed priorities with stakeholders, joined data across sources and built dashboards in Looker. Data engineers maintained the pipelines.',
-    outcome:'The operator could examine network and Wi-Fi performance together in views that had previously been unavailable to the team.',
+    task:'Find out which questions about home Wi-Fi the operator could answer with data it already collected.',
+    contribution:'I discussed priorities with client teams, explored the available data and wrote SQL to combine it in BigQuery. I built the dashboards in Looker. Data engineers maintained the pipelines.',
+    outcome:'The operator’s teams used the dashboards to investigate home Wi-Fi quality alongside network conditions in a single view.',
     tools:'BigQuery · Looker · SQL · Python · Pandas', source:'exp_liberty_dashboards',
   },
 ];
 const nikolaiExperience = [
- {years:'2024 — present',id:'role-opentext',company:'OpenText',role:'Lead Technical Consultant',summary:'Building and testing enterprise search and document intelligence prototypes.',points:['Compare document clustering methods and show customers how to evaluate generated taxonomies.','Deploy and configure document intelligence proof-of-concept solutions, from infrastructure to a working demonstration.','Build Apache NiFi pipelines for extracting metadata from text, images, PDFs, audio and video.','Advise customer teams on deployment architecture and train them to build and maintain processing flows.'],tools:'Document intelligence · Apache NiFi · Kubernetes · Python'},
- {years:'2021 — 2024',id:'role-epam',company:'EPAM Systems',role:'Data Practice Consultant → Manager',summary:'Data platforms, analytics and technical consulting for Liberty Global and Zalando.',points:['Built analytical dashboards using Wi-Fi telemetry, joining datasets and visualising network performance in BigQuery and Looker.','Advised a data migration team during a transition to Amazon Redshift.','Assessed an existing technology landscape, interviewed engineering teams and presented transition recommendations.'],tools:'Data consulting · BigQuery · Looker · SQL · Amazon Redshift'},
- {years:'2021 — 2022',company:'AB Handshake',role:'Technical Consultant · Contract',summary:'Helping telecom operators connect to an anti-fraud platform.',points:['Led technical onboarding, including integration planning, architecture diagrams and customer coordination.','Recommended a product approach centred on established fraud analytics to simplify onboarding.','Introduced a ticketing system to track customer integrations.'],tools:'Technical consulting · Integration architecture · Telecom'},
- {years:'2012 — 2021',id:'role-nokia',company:'Nokia',role:'Pre-sales Engineer → Solutions Consultant',summary:'Connecting customer needs with telecom software, analytics and infrastructure.',points:['Led OSS design during the bid for a German LTE450 network.','Negotiated with product teams on how to address operator requirements in the roadmap.','Deployed and demonstrated video analytics technology at an industry conference.','Presented solutions, prepared technical proposals and supported customer workshops across CIS and EMEA.'],tools:'Solution architecture · OSS/BSS · IoT · Technical demonstrations'},
- {years:'2005 — 2012',company:'Siemens / Nokia Siemens Networks',role:'System Engineer → Technical Solution Manager',summary:'Hands-on delivery of telecom services across international operator environments.',points:['Commissioned telecom messaging, video calling and VoIP platforms.','Deployed a virtualised value-added services platform in Paris.','Supported operator platforms in Dubai and delivered projects across CIS and EMEA.'],tools:'Linux · VMware · Telecommunications · System engineering'},
+ {
+   years:'2024 — present', id:'role-opentext', company:'OpenText', role:'Lead Technical Consultant',
+   summary:'I help customers decide where AI can improve the way they search, classify and process documents.',
+   points:[
+     'I work with users to choose a small set of tasks for a pilot and demonstrate where the platform works and where it falls short.',
+     'I design tests for search and classification systems, including how to check the sources behind an answer and when to involve a domain expert.',
+     'I help customers decide whether faster document processing justifies the cost of GPUs at their expected workload.',
+     'I adapt document processing workflows to handle exceptions in customer data and teach teams how to change the workflows themselves.'
+   ],
+   tools:'Enterprise search · Document intelligence · Apache NiFi · AI-assisted Python scripting'
+ },
+ {
+   years:'2021 — 2024', id:'role-epam', company:'EPAM Systems', role:'Data Practice Consultant',
+   summary:'I advised teams at Liberty Global and Zalando on data platforms, analytics and migration planning.',
+   points:[
+     'I presented a telecom CTO with a migration plan based on interviews with the people who ran the existing platform.',
+     'I built dashboards that helped a telecom operator investigate Wi-Fi performance in customers’ homes.',
+     'For a team moving to Amazon Redshift, I reviewed queries and table structures with analysts and raised gaps in the migration plan with the people responsible for the transition.',
+     'I was promoted to Manager grade in 2024.'
+   ],
+   tools:'SQL · BigQuery · Looker · Amazon Redshift'
+ },
+ {
+   years:'2021 — 2022', company:'AB Handshake', role:'Technical Consultant · Contract',
+   summary:'I helped telecom operators connect to a platform for exchanging fraud alerts.',
+   points:[
+     'I led technical onboarding, mapped the connections with each operator and coordinated integration work with engineering.',
+     'To make it easier for operators to get started, I recommended offering an established fraud analytics product as the first step.'
+   ],
+   tools:'Technical consulting · Integration architecture · Telecom'
+ },
+ {
+   years:'2012 — 2021', id:'role-nokia', company:'Nokia', role:'Pre-sales Engineer → Solutions Consultant',
+   summary:'I helped mobile operators assess network management and automation software before committing to a purchase.',
+   points:[
+     'I led the network management design for a German LTE bid and agreed on interfaces with the radio, core network and billing teams.',
+     'I worked directly with Nokia’s product teams to negotiate how the roadmap could accommodate operator requirements.',
+     'Over several years, I helped an operator assess how network automation would fit its existing systems. The operator went on to buy the software.',
+     'I calculated equipment and licensing costs for proposals and advised account teams on service estimates.'
+   ],
+   tools:'Solution architecture · Network management · Technical pre-sales'
+ },
+ {
+   years:'2005 — 2012', company:'Siemens / Nokia Siemens Networks', role:'System Engineer → Technical Solution Manager',
+   summary:'I commissioned messaging platforms for mobile operators across Europe and the Middle East.',
+   points:[
+     'In Paris, I helped commission a virtualised platform for messaging and mobile data services.',
+     'In Dubai, I managed hardware and software migrations while keeping messaging services running.'
+   ],
+   tools:'Telecom platforms · VMware · Systems integration'
+ },
 ];
 
 const nikolai = {
  slug:'nikolai-khrustalev', name:'Nikolai Khrustalev',
- headline:'From a complex problem', headlineEnd:'to a working', headlineAccent:'solution.',
- lead:'I’ve spent over 20 years in telecoms, enterprise data and AI. I work with customers to decide which problems are worth solving, design the architecture and build prototypes they can test.',
+ headline:'Where is AI', headlineEnd:'worth the', headlineAccent:'investment?',
+ lead:'I’m a solution architect and technical consultant with over 20 years in enterprise technology. I work with customers to choose which problems to tackle, design the solution and build a prototype their teams can test.',
  specialisms:['Solution architecture.','AI & data consulting.','Technical pre-sales.'],
  focus:'Enterprise search, data & telecom', linkedin:'https://www.linkedin.com/in/khrustalev/',
  projectEyebrow:'Selected consulting work',
@@ -74,16 +131,17 @@ const nikolai = {
    name:'2000nl', url:'https://app.2000nl.app/', image:'/images/2000nl/desktop-light.jpg', darkImage:'/images/2000nl/desktop-dark.jpg',
    alt:'The 2000nl vocabulary library on desktop',
    line:'A personal dictionary that turns words into daily practice.',
-   detail:'I designed, built and launched 2000nl. Learners can translate a definition in context, save the sense they need and practise it through spaced repetition. I built an assistant that searches the dictionary and asks before adding words to a collection.',
+   detail:'I designed, launched and run 2000nl. Learners can save the meaning of a word as they encounter it and practise it later through spaced repetition. I designed the dictionary and translation APIs. With AI coding assistants, I built an agent that looks up words and asks the learner to confirm each addition to a collection.',
  },
  writing:['lego-for-presales','joy-of-being-an-llm-manager','how-we-incentivise-sales-and-delivery-engineers'],
  aboutTitle:'What’s worth', aboutAccent:'building?',
  about:[
  'When someone asks me to automate a process, I like to sit down with the people who do it. Which step takes the most time? How often does it happen? What would change if we made it faster?',
  'Sometimes a conversation is enough to rule out an idea. When the answer is less obvious, I like to build the smallest example that lets the customer try it and tell me what I missed.',
+ 'I work with customers to calculate the total cost of ownership and estimate the return on investment. Then we test the assumptions together. Would the project still pay off if each document took a little longer to review than we expected?',
  'Running my own software gives me a useful check on the advice I give. Every feature I add is also something I’ll have to explain, maintain and support.'
  ],
- description:'Nikolai Khrustalev, Rotterdam. Enterprise search, AI prototypes and telecoms architecture across OpenText, EPAM and Nokia. Consulting projects, independent software, writing and CV.',
+ description:'Nikolai Khrustalev, solution architect in Rotterdam. Enterprise AI, search and data consulting at OpenText, EPAM and Nokia. Selected projects, 2000nl and CV.',
  projects:nikolaiProjects,experience:nikolaiExperience,
 };
 
