@@ -2,6 +2,7 @@
 
 Start at [README.md](README.md), then read only the relevant route.
 
+- Before changing a landing page, article layout, imagery, fonts or theme, follow the [image and loading checks](docs/landing-performance.md). Capture a baseline first and include the comparison in the handoff.
 - Studio layout: `src/pages/index.astro`.
 - Journal/content/CMS: [docs/editorial-workflow.md](docs/editorial-workflow.md).
 - Visual reading style: `src/layouts/Editorial.astro`, `src/styles/editorial.css`.
