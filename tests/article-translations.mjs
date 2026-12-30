@@ -19,8 +19,13 @@ try {
  assert.ok(!existsSync(join('dist','blog','partial-ru','index.html')));
  assert.ok(!html('partial-en').includes('partial-ru'));
  const archive=readFileSync('dist/blog/index.html','utf8');
- assert.ok(archive.includes('/blog/pair-en/'));
- assert.ok(!archive.includes('/blog/pair-ru/'));
+ // A translated story has one archive card and a link to the other language.
+ const cards = archive.match(/<article class="story-card"[^>]*>.*?<\/article>/gs) ?? [];
+ const pair = cards.filter(card => card.includes('/blog/pair-'));
+ assert.equal(pair.length, 1);
+ assert.match(pair[0], /<h2[^>]*><a href="\/blog\/pair-en\/"/);
+ assert.match(pair[0], /<a [^>]*href="\/blog\/pair-ru\/"[^>]*hreflang="ru"/);
+ assert.ok(!archive.includes('/blog/partial-ru/'));
  writeFileSync(join(dir,'anonymous-draft.md'),make('anonymous-draft','en','anonymous',true).replace('author: nikolai-khrustalev\n',''));
  build(true);
  assert.match(html('anonymous-draft'),/Author not assigned/);
