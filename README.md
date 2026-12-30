@@ -5,6 +5,7 @@ landing pages live here. The 2000NL runtime remains separate. Start at [AGENTS.m
 
 ## Routes and source
 
+- [Image and loading checks](docs/landing-performance.md) for landing pages, journal layouts and shared visual assets.
 - `src/pages/index.astro`: existing studio landing migrated to Astro, journal links added.
 - `src/pages/blog/`: archive, topic pages and readable article pages.
 - `src/pages/authors/`, `src/pages/products/`: independent author and product views.
