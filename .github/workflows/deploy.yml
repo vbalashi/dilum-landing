@@ -24,6 +24,7 @@ jobs:
       - run: npm ci
       - run: npm run test:waitlist
       - run: npm run test:i18n
+      - run: node --test tests/article-images.test.mjs
       - run: npm run build
         env:
           SITE_PREVIEW: ${{ github.ref != 'refs/heads/main' }}
